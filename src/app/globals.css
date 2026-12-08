@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ───────────── Manifest Technology — Tasarım Sistemi ───────────── */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Primary — Deep Navy */
+  --color-navy-950: #050a1c;
+  --color-navy-900: #0a1230;
+  --color-navy-800: #111c45;
+  --color-navy-700: #1b2a5e;
+
+  /* Secondary — Charcoal */
+  --color-charcoal-900: #16181d;
+  --color-charcoal-800: #1f2229;
+  --color-charcoal-700: #2c3039;
+  --color-charcoal-500: #5b616e;
+
+  /* Accent — Electric Blue */
+  --color-electric-300: #8fb0ff;
+  --color-electric-400: #5e8cff;
+  --color-electric-500: #2f6bff;
+  --color-electric-600: #1f55e0;
+
+  /* Secondary Accent — Violet */
+  --color-violet-400: #9d87ff;
+  --color-violet-500: #7b5cff;
+
+  /* Neutrals */
+  --color-paper: #ffffff;
+  --color-mist: #f4f5f8;
+  --color-line: #e3e6ee;
+  --color-ink: #0d1226;
+  --color-slate-text: #4a5168;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-electric-500) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium tracking-[0.18em] uppercase;
+  }
+  .section {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .grid-lines-light {
+    background-image:
+      linear-gradient(to right, rgb(13 18 38 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(13 18 38 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-electric-300) 0%, var(--color-violet-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .prose-legal h2 { @apply mt-12 mb-4 text-2xl font-semibold text-ink; }
+  .prose-legal h3 { @apply mt-8 mb-3 text-lg font-semibold text-ink; }
+  .prose-legal p { @apply mb-4 leading-relaxed text-slate-text; }
+  .prose-legal ul { @apply mb-4 list-disc space-y-2 pl-6 text-slate-text; }
+  .prose-legal a { @apply text-electric-600 underline underline-offset-4; }
+}
