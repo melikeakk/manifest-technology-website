@@ -44,7 +44,7 @@ export const siteConfig = {
     city: null as string | null,
     workingHours: null as string | null, // ör. "Hafta içi 09:00 – 18:00"
     /** WhatsApp numarası: ülke koduyla, yalnızca rakam (wa.me biçimi). Boşsa WhatsApp butonu gösterilmez. */
-    whatsapp: "905210705070" as string | null,
+    whatsapp: "905521070570" as string | null,
   },
 
   /** Sosyal medya — yalnızca gerçek hesap adresleri. */
