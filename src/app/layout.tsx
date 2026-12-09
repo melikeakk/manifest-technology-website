@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   // Google Search Console (HTML etiketi yöntemi) ve isteğe bağlı Bing Webmaster doğrulaması
   verification: {
+    google: "OGU6m8a4GOVC5EUNHW1SxD83S7M-g7wIs3-PthfX5so",
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
     ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
   },
