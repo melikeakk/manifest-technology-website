@@ -194,7 +194,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
         </div>
       </nav>
 
-      <CtaBand />
+      <CtaBand source={`proje:${project.slug}`} />
     </>
   );
 }

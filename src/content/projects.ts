@@ -54,7 +54,7 @@ export const projects: Project[] = [
       "StratDef AI tamamlanmış ticari bir ürün değildir. Proje geliştirme ve doğrulama aşamasındadır; özellikler ve kapsam doğrulama çalışmalarına göre şekillenmektedir.",
     relatedServices: ["yapay-zeka-ve-makine-ogrenmesi", "veri-ve-akilli-sistemler"],
     seo: {
-      title: "StratDef AI — Yapay Zekâ Destekli Karar Destek Projesi",
+      title: "StratDef AI | Yapay Zekâ ile Karar Destek",
       description:
         "Coğrafi veri, çevresel koşullar ve yapay zekâ destekli analizi bir araya getiren karar destek projesi. Geliştirme ve doğrulama aşamasında.",
     },
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       "Yakında MVP / geliştirme aşamasındadır. Ödeme gibi bazı süreçler ilerleyen aşamalarda devreye alınacaktır; platform henüz genel kullanıma açık bir ürün olarak sunulmamaktadır.",
     relatedServices: ["web-ve-dijital-platformlar", "ozel-yazilim-gelistirme", "veri-ve-akilli-sistemler"],
     seo: {
-      title: "Yakında — Konum Tabanlı Dijital Platform Projesi",
+      title: "Yakında | Konum Tabanlı Dijital Platform",
       description:
         "Yakınlardaki işletmeleri ve hizmet sağlayıcıları keşfetmeye yönelik konum tabanlı platform. PostgreSQL / PostGIS ve API tabanlı mimari. MVP aşamasında.",
     },
@@ -137,9 +137,9 @@ export const projects: Project[] = [
       "Manifest Business OS bir iç ürün geliştirme çalışmasıdır. Modüller geliştirme aşamasındadır ve henüz ticari kullanıma açık değildir.",
     relatedServices: ["is-surecleri-otomasyonu", "yapay-zeka-ve-makine-ogrenmesi", "ozel-yazilim-gelistirme"],
     seo: {
-      title: "Manifest Business OS — Yapay Zekâ Destekli İşletme Yönetim Sistemi",
+      title: "Manifest Business OS | AI İşletme Yönetimi",
       description:
-        "CRM, AI satış asistanı, büyüme ve operasyon modüllerini bir araya getiren yapay zekâ destekli işletme yönetim sistemi. Manifest Technology'nin ürün geliştirme çalışması.",
+        "CRM, AI satış asistanı, büyüme ve operasyon modüllerini birleştiren yapay zekâ destekli işletme yönetim sistemi. Ürün geliştirme aşamasında.",
     },
   },
 ];

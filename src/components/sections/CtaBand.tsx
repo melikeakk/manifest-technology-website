@@ -1,15 +1,18 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
-import { routes } from "@/config/navigation";
 
 export function CtaBand({
   title = "Bir sonraki projenizi birlikte geliştirelim.",
   text = "İşletmenizin ihtiyaçlarına uygun teknoloji çözümleri geliştirmek için bizimle iletişime geçin.",
   button = "Projenizi Anlatın",
+  service,
+  source = "cta-band",
 }: {
   title?: string;
   text?: string;
   button?: string;
+  service?: string;
+  source?: string;
 }) {
   return (
     <section className="bg-paper px-3 pb-3 sm:px-5 sm:pb-5">
@@ -21,7 +24,7 @@ export function CtaBand({
           <h2 className="text-[2.2rem] leading-[1.08] font-semibold sm:text-5xl lg:text-[3.6rem]">{title}</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/65">{text}</p>
           <div className="mt-10 flex justify-center">
-            <ButtonLink href={routes.contact}>{button}</ButtonLink>
+            <QuoteButton service={service} source={source}>{button}</QuoteButton>
           </div>
         </Reveal>
       </div>

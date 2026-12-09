@@ -8,9 +8,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hizmetlerimiz — Yapay Zekâ, Özel Yazılım ve Otomasyon",
+  title: "Yapay Zekâ ve Yazılım Geliştirme Hizmetleri",
   description:
-    "Yapay zekâ ve makine öğrenmesi, özel yazılım geliştirme, iş süreçleri otomasyonu, web ve dijital platformlar, veri sistemleri ve teknoloji danışmanlığı hizmetleri.",
+    "Yapay zekâ, özel yazılım geliştirme, iş süreçleri otomasyonu, web platformları, veri sistemleri ve teknoloji danışmanlığı. Hizmetinizi seçin, teklif alın.",
   path: routes.services,
 });
 
@@ -25,7 +25,7 @@ export default function ServicesPage() {
       />
       <section className="section bg-paper">
         <div className="container-x">
-          <ServicesGrid detailed />
+          <ServicesGrid detailed source="hizmetler-sayfasi" />
         </div>
       </section>
       <section className="section bg-mist">
@@ -40,7 +40,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      <CtaBand title="Hangi hizmetin size uygun olduğundan emin değil misiniz?" text="İhtiyacınızı anlatın; birlikte doğru yaklaşımı belirleyelim." />
+      <CtaBand title="Hangi hizmetin size uygun olduğundan emin değil misiniz?" text="İhtiyacınızı anlatın; birlikte doğru yaklaşımı belirleyelim." button="Teklif Al" source="hizmetler-cta" />
     </>
   );
 }

@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata: Metadata = buildMetadata({
   title: "Hakkımızda — Vizyon, Misyon ve Yaklaşım",
   description:
-    "Manifest Technology; yapay zekâ ve yazılım mühendisliğini gerçek dünya problemlerine değer üreten teknolojilere dönüştüren bir teknoloji şirketidir. Vizyonumuz, misyonumuz ve yaklaşımımız.",
+    "Yapay zekâ ve yazılım mühendisliğiyle gerçek problemlere değer üreten bir teknoloji şirketiyiz. Vizyonumuz, misyonumuz ve çalışma yaklaşımımız.",
   path: routes.about,
 });
 
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </section>
       )}
 
-      <CtaBand title="Bizimle çalışmak ister misiniz?" text="Projenizi, ihtiyacınızı veya fikrinizi anlatın; birlikte en doğru yaklaşımı belirleyelim." />
+      <CtaBand title="Bizimle çalışmak ister misiniz?" text="Projenizi, ihtiyacınızı veya fikrinizi anlatın; birlikte en doğru yaklaşımı belirleyelim." button="Teklif Al" source="hakkimizda-cta" />
     </>
   );
 }

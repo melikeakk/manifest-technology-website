@@ -8,10 +8,12 @@ import { getService, services } from "@/content/services";
 import { projects } from "@/content/projects";
 import { PageHero } from "@/components/layout/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { serviceIcons } from "@/components/ui/icons";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const dynamicParams = false;
 
@@ -45,7 +47,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <JsonLd data={serviceSchema} />
       <PageHero
         eyebrow={`${service.index} · ${service.titleEn}`}
         eyebrowLang="en"
@@ -63,7 +65,14 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
           </div>
         }
       >
-        <ButtonLink href={routes.contact}>Bu hizmet için görüşelim</ButtonLink>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <QuoteButton service={service.slug} source={`hizmet:${service.slug}:hero`} className="px-8 py-4 text-base">
+            Teklif Al
+          </QuoteButton>
+          <ButtonLink href={routes.services} variant="ghost-light" arrow={false}>
+            Tüm hizmetler
+          </ButtonLink>
+        </div>
       </PageHero>
 
       <section className="section bg-paper">
@@ -88,6 +97,18 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
               </Reveal>
             ))}
           </ul>
+        </div>
+
+        <div className="container-x mt-14">
+          <Reveal className="flex flex-col gap-6 rounded-2xl border border-electric-500/20 bg-gradient-to-r from-electric-500/[0.06] to-violet-500/[0.06] p-8 sm:flex-row sm:items-center sm:justify-between lg:p-10">
+            <div>
+              <p className="text-xl font-semibold text-ink">{service.title} için teklif alın</p>
+              <p className="mt-1.5 text-[15px] text-slate-text">İhtiyacınızı birkaç dakikada anlatın; kapsam ve yaklaşım önerimizle size dönelim.</p>
+            </div>
+            <QuoteButton service={service.slug} source={`hizmet:${service.slug}:icerik`} className="shrink-0">
+              Teklif Al
+            </QuoteButton>
+          </Reveal>
         </div>
       </section>
 
@@ -160,7 +181,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
         </div>
       </section>
 
-      <CtaBand title={`${service.title} ihtiyacınızı konuşalım.`} />
+      <CtaBand title={`${service.title} ihtiyacınızı konuşalım.`} button="Teklif Al" service={service.slug} source={`hizmet:${service.slug}:alt`} />
     </>
   );
 }

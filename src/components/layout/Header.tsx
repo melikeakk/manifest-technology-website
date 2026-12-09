@@ -9,6 +9,7 @@ import { Logo } from "@/components/brand/Logo";
 import { mainNav, routes } from "@/config/navigation";
 import { services } from "@/content/services";
 import { serviceIcons } from "@/components/ui/icons";
+import { QuoteLink } from "@/components/ui/QuoteLink";
 
 export function Header() {
   const pathname = usePathname();
@@ -23,10 +24,13 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Sayfa değişince menüleri kapat (render sırasında durum ayarlama — effect gerektirmez)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setMobileOpen(false);
     setMegaOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -80,15 +84,15 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href={routes.contact}
+          <QuoteLink
+            source="header"
             className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-medium transition-all sm:inline-flex ${
-              solid ? "bg-ink text-white hover:bg-navy-800" : "bg-white text-ink hover:bg-white/90"
+              solid ? "bg-electric-500 text-white hover:bg-electric-600" : "bg-white text-ink hover:bg-white/90"
             }`}
           >
-            Projenizi Anlatın
+            Teklif Al
             <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
+          </QuoteLink>
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -204,12 +208,12 @@ export function Header() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href={routes.contact}
+              <QuoteLink
+                source="mobil-menu"
                 className="mt-10 flex items-center justify-center gap-2 rounded-full bg-electric-500 px-6 py-4 font-medium"
               >
-                Projenizi Anlatın <ArrowRight className="size-4" />
-              </Link>
+                Teklif Al <ArrowRight className="size-4" aria-hidden />
+              </QuoteLink>
             </nav>
           </motion.div>
         )}

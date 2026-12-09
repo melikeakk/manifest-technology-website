@@ -1,29 +1,58 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
-import { CONSENT_EVENT, readConsent, type ConsentState } from "./consent";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useConsent } from "./useConsent";
 
-/** GA ve Meta Pixel yalnızca ID tanımlıysa VE ilgili çerez kategorisine onay verildiyse yüklenir. */
+/**
+ * GA4 ve Meta Pixel yalnızca ID tanımlıysa VE ilgili çerez kategorisine açık onay verildiyse yüklenir.
+ * Onay geri alınırsa GA4 devre dışı bırakılır. Sayfa görüntülemeleri istemci tarafı gezinmelerde de gönderilir.
+ */
 export function Analytics({ gaId, pixelId }: { gaId: string | null; pixelId: string | null }) {
-  const [consent, setConsent] = useState<ConsentState | null>(null);
+  const consent = useConsent();
+  const configured = useRef(false);
+  const pathname = usePathname();
+  const analyticsAllowed = Boolean(gaId && consent?.analytics);
 
+  // GA4: onay verildiğinde gtag'i başlat; onay geri alınırsa ölçümü durdur.
   useEffect(() => {
-    setConsent(readConsent());
-    const onChange = (e: Event) => setConsent((e as CustomEvent<ConsentState>).detail);
-    window.addEventListener(CONSENT_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_EVENT, onChange);
-  }, []);
+    if (!gaId) return;
+    const w = window as unknown as Record<string, unknown>;
+    const disableKey = `ga-disable-${gaId}`;
+    if (!analyticsAllowed) {
+      w[disableKey] = true;
+      if (configured.current) delete window.gtag;
+      return;
+    }
+    w[disableKey] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      // gtag.js, dataLayer'a "arguments" nesnesinin itilmesini bekler.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
+    };
+    if (!configured.current) {
+      window.gtag("js", new Date());
+      window.gtag("config", gaId, { send_page_view: false, anonymize_ip: true });
+      configured.current = true;
+    }
+  }, [gaId, analyticsAllowed]);
+
+  // Sayfa görüntüleme (ilk yükleme + istemci tarafı gezinme). Yukarıdaki effect'ten sonra çalışır.
+  useEffect(() => {
+    if (!analyticsAllowed || typeof window.gtag !== "function") return;
+    window.gtag("event", "page_view", {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [analyticsAllowed, pathname]);
 
   return (
     <>
-      {gaId && consent?.analytics && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`}
-          </Script>
-        </>
+      {gaId && analyticsAllowed && (
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
       )}
       {pixelId && consent?.marketing && (
         <Script id="meta-pixel" strategy="afterInteractive">

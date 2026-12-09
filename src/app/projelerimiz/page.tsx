@@ -9,9 +9,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Projelerimiz — Yapay Zekâ, Platform ve SaaS Çalışmaları",
+  title: "Projelerimiz ve Ürün Çalışmalarımız",
   description:
-    "StratDef AI, Yakında ve Manifest Business OS: Manifest Technology'nin yapay zekâ destekli karar destek, konum tabanlı platform ve işletme yönetim sistemi projeleri.",
+    "StratDef AI, Yakında ve Manifest Business OS: yapay zekâ destekli karar destek, konum tabanlı platform ve işletme yönetim sistemi projelerimiz.",
   path: routes.projects,
 });
 
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           <Reveal className="mb-12 flex gap-4 rounded-2xl border border-line bg-mist p-6 text-[15px] leading-relaxed text-slate-text">
             <Info className="mt-0.5 size-5 shrink-0 text-electric-500" aria-hidden />
             <p>
-              Aşağıdaki projeler Manifest Technology'nin kendi geliştirme çalışmalarıdır. Her projenin güncel aşamasını
+              Aşağıdaki projeler Manifest Technology&apos;nin kendi geliştirme çalışmalarıdır. Her projenin güncel aşamasını
               kartlarda ve detay sayfalarında açıkça belirtiyoruz; tamamlanmamış özellikleri kullanıma hazırmış gibi sunmuyoruz.
             </p>
           </Reveal>
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand source="projeler-cta" />
     </>
   );
 }

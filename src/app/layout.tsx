@@ -6,6 +6,7 @@ import "@fontsource/jetbrains-mono/latin-500.css";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { Analytics } from "@/components/consent/Analytics";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -14,7 +15,7 @@ import { analyticsConfig, siteConfig, socialLinks } from "@/config/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme Şirketi`,
+    default: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -28,11 +29,21 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     url: "/",
-    title: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme Şirketi`,
+    title: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme`,
     description: siteConfig.description,
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false, email: false, address: false },
+  // Google Search Console (HTML etiketi yöntemi) ve isteğe bağlı Bing Webmaster doğrulaması
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -79,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="icerik">{children}</main>
         <Footer />
+        <MobileQuoteBar />
         <CookieConsent enabled={trackingEnabled} />
         <Analytics gaId={analyticsConfig.gaId} pixelId={analyticsConfig.metaPixelId} />
       </body>

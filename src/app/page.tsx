@@ -4,7 +4,9 @@ import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 import { routes } from "@/config/navigation";
 import { projects } from "@/content/projects";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HeroVisual } from "@/components/visuals/HeroVisual";
@@ -16,11 +18,12 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Yapay Zekâ ve Yazılım Geliştirme Şirketi",
-    description: siteConfig.description,
+    title: "Yapay Zekâ ve Yazılım Geliştirme",
+    description:
+      "Yapay zekâ çözümleri, özel yazılım geliştirme, iş süreçleri otomasyonu ve dijital dönüşüm. Fikrinizi ölçeklenebilir dijital sistemlere dönüştürüyoruz.",
     path: "/",
   }),
-  title: { absolute: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme Şirketi` },
+  title: { absolute: `${siteConfig.name} | Yapay Zekâ ve Yazılım Geliştirme` },
 };
 
 const pillars = [
@@ -52,11 +55,17 @@ export default function HomePage() {
               Yapay zekâ, yazılım mühendisliği ve akıllı otomasyon çözümleriyle fikirleri ölçeklenebilir dijital sistemlere dönüştürüyoruz.
             </p>
             <div className="mt-11 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={routes.services}>Çözümlerimizi Keşfedin</ButtonLink>
-              <ButtonLink href={routes.contact} variant="ghost-light" arrow={false}>
-                Bizimle İletişime Geçin
+              <QuoteButton source="anasayfa-hero">Teklif Al</QuoteButton>
+              <ButtonLink href={routes.services} variant="ghost-light">
+                Çözümlerimizi Keşfedin
               </ButtonLink>
             </div>
+            <p className="mt-5 text-[14px] text-white/50">
+              Bir sorunuz mu var?{" "}
+              <Link href={routes.contact} className="text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
+                Bizimle İletişime Geçin
+              </Link>
+            </p>
             <a href="#tanitim" className="mt-16 hidden items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-white/40 uppercase hover:text-white/70 lg:inline-flex">
               <ArrowDown className="size-3.5" aria-hidden /> Keşfetmeye başlayın
             </a>
@@ -111,7 +120,7 @@ export default function HomePage() {
             action={<ButtonLink href={routes.services} variant="ghost-dark">Tüm hizmetler</ButtonLink>}
           />
           <div className="mt-16 bg-white">
-            <ServicesGrid />
+            <ServicesGrid source="anasayfa-hizmetler" />
           </div>
         </div>
       </section>
@@ -171,7 +180,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand button="Teklif Al" source="anasayfa-cta" />
     </>
   );
 }

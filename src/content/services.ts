@@ -6,6 +6,8 @@ export interface Service {
   icon: ServiceIcon;
   titleEn: string;
   title: string;
+  /** Teklif formundaki seçim listesinde görünen ad. */
+  quoteLabel: string;
   summary: string;
   intro: string;
   capabilities: { title: string; text: string }[];
@@ -23,6 +25,7 @@ export const services: Service[] = [
     icon: "brain",
     titleEn: "Artificial Intelligence & Machine Learning",
     title: "Yapay Zekâ ve Makine Öğrenmesi",
+    quoteLabel: "Yapay Zekâ ve Makine Öğrenmesi",
     summary:
       "LLM tabanlı sistemlerden karar destek mekanizmalarına; iş süreçlerine gerçek değer katan yapay zekâ uygulamaları.",
     intro:
@@ -52,7 +55,7 @@ export const services: Service[] = [
     seo: {
       title: "Yapay Zekâ Çözümleri ve Danışmanlığı",
       description:
-        "LLM tabanlı sistemler, AI asistanları, karar destek sistemleri ve kurumsal yapay zekâ entegrasyonları. Manifest Technology ile yapay zekâyı iş sonucuna dönüştürün.",
+        "LLM tabanlı sistemler, AI asistanları, karar destek ve kurumsal yapay zekâ entegrasyonları. Yapay zekâyı ölçülebilir iş sonucuna dönüştürün.",
     },
   },
   {
@@ -61,6 +64,7 @@ export const services: Service[] = [
     icon: "code",
     titleEn: "Custom Software Development",
     title: "Özel Yazılım Geliştirme",
+    quoteLabel: "Özel Yazılım Geliştirme",
     summary:
       "İşinize özel kurgulanmış web tabanlı yazılımlar, kurumsal sistemler, SaaS platformları ve API altyapıları.",
     intro:
@@ -99,6 +103,7 @@ export const services: Service[] = [
     icon: "workflow",
     titleEn: "Business Process Automation",
     title: "İş Süreçleri Otomasyonu",
+    quoteLabel: "İş Süreçleri ve Yapay Zekâ Otomasyonu",
     summary:
       "Manuel ve tekrarlayan işleri otomatikleştirerek ekiplerinizin zamanını değer üreten işlere ayırın.",
     intro:
@@ -136,6 +141,7 @@ export const services: Service[] = [
     icon: "globe",
     titleEn: "Web & Digital Platforms",
     title: "Web ve Dijital Platformlar",
+    quoteLabel: "Web Sitesi ve Dijital Platform Geliştirme",
     summary:
       "Kurumsal web sitelerinden marketplace ve e-ticaret altyapılarına; kullanıcı odaklı dijital platformlar.",
     intro:
@@ -163,7 +169,7 @@ export const services: Service[] = [
     technologies: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Vercel"],
     relatedProjects: ["yakinda"],
     seo: {
-      title: "Web Uygulaması ve Dijital Platform Geliştirme",
+      title: "Web Sitesi ve Web Uygulaması Geliştirme",
       description:
         "Kurumsal web siteleri, web uygulamaları, marketplace ve e-ticaret altyapıları ile UI/UX tasarımı. Performans ve SEO odaklı dijital platformlar.",
     },
@@ -174,6 +180,7 @@ export const services: Service[] = [
     icon: "database",
     titleEn: "Data & Intelligent Systems",
     title: "Veri ve Akıllı Sistemler",
+    quoteLabel: "Veri Analitiği ve Akıllı Sistemler",
     summary:
       "Veriyi yönetilebilir, analiz edilebilir ve karar süreçlerinde kullanılabilir hâle getiren altyapılar.",
     intro:
@@ -200,9 +207,9 @@ export const services: Service[] = [
     technologies: ["Python", "PostgreSQL", "PostGIS", "Machine Learning", "Docker"],
     relatedProjects: ["stratdef-ai", "yakinda"],
     seo: {
-      title: "Veri Yönetimi, Coğrafi Veri ve Karar Destek Sistemleri",
+      title: "Veri Analitiği ve Karar Destek Sistemleri",
       description:
-        "Veri yönetimi, analitik altyapılar, coğrafi veri sistemleri (PostGIS, DEM, raster), karar destek mekanizmaları ve veri görselleştirme çözümleri.",
+        "Veri yönetimi, analitik altyapılar, coğrafi veri sistemleri (PostGIS, DEM, raster), karar destek ve veri görselleştirme çözümleri.",
     },
   },
   {
@@ -211,6 +218,7 @@ export const services: Service[] = [
     icon: "compass",
     titleEn: "Technology Consulting & Digital Transformation",
     title: "Teknoloji Danışmanlığı ve Dijital Dönüşüm",
+    quoteLabel: "Teknoloji Danışmanlığı ve Dijital Dönüşüm",
     summary:
       "Teknoloji yatırımlarınızı stratejiyle hizalayan; mimari, entegrasyon ve ürün geliştirme danışmanlığı.",
     intro:

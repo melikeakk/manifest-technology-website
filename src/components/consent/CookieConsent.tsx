@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { routes } from "@/config/navigation";
 import { OPEN_SETTINGS_EVENT, readConsent, writeConsent } from "./consent";
+import { useConsent } from "./useConsent";
 
 /**
  * KVKK ve ePrivacy yaklaşımına uygun çerez onayı.
@@ -12,31 +13,37 @@ import { OPEN_SETTINGS_EVENT, readConsent, writeConsent } from "./consent";
  * Sitede ölçüm kodu yapılandırılmamışsa banner gösterilmez.
  */
 export function CookieConsent({ enabled }: { enabled: boolean }) {
-  const [open, setOpen] = useState(false);
+  const consent = useConsent();
+  const [manualOpen, setManualOpen] = useState(false);
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    const existing = readConsent();
-    if (enabled && !existing) setOpen(true);
-    if (existing) {
-      setAnalytics(existing.analytics);
-      setMarketing(existing.marketing);
-    }
     const openSettings = () => {
+      const current = readConsent();
+      setAnalytics(Boolean(current?.analytics));
+      setMarketing(Boolean(current?.marketing));
       setDetails(true);
-      setOpen(true);
+      setManualOpen(true);
     };
     window.addEventListener(OPEN_SETTINGS_EVENT, openSettings);
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, openSettings);
-  }, [enabled]);
+  }, []);
+
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  // Ölçüm aracı yapılandırılmışsa ve henüz karar verilmemişse banner kendiliğinden açılır.
+  const open = manualOpen || (hydrated && enabled && consent === null);
 
   const save = (a: boolean, m: boolean) => {
     writeConsent({ analytics: a, marketing: m });
     setAnalytics(a);
     setMarketing(m);
-    setOpen(false);
+    setManualOpen(false);
   };
 
   return (

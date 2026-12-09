@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata: Metadata = buildMetadata({
   title: "Teknoloji ve Yetkinliklerimiz",
   description:
-    "Python, TypeScript, React, Next.js, Node.js, PostgreSQL, PostGIS, Docker, Vercel, LLM ve makine öğrenmesi: Manifest Technology'nin projelerinde kullandığı teknoloji ekosistemi.",
+    "Python, TypeScript, React, Next.js, Node.js, PostgreSQL, PostGIS, Docker, LLM ve makine öğrenmesi: projelerimizde kullandığımız teknolojiler.",
   path: routes.technology,
 });
 
@@ -71,7 +71,7 @@ export default function TechnologyPage() {
           </div>
         </div>
       </section>
-      <CtaBand title="Teknoloji seçimi konusunda desteğe mi ihtiyacınız var?" text="Projeniz için doğru mimariyi ve teknoloji yığınını birlikte belirleyelim." button="Bizimle Görüşün" />
+      <CtaBand title="Teknoloji seçimi konusunda desteğe mi ihtiyacınız var?" text="Projeniz için doğru mimariyi ve teknoloji yığınını birlikte belirleyelim." button="Teklif Al" source="teknoloji-cta" />
     </>
   );
 }

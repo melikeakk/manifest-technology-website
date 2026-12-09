@@ -23,7 +23,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
       <div className="grid-lines-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="container-x relative pt-20 pb-10">
+      <div className="container-x relative pt-20 pb-28 lg:pb-10">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <Logo tone="light" />
@@ -69,7 +69,7 @@ export function Footer() {
           <FooterCol title="Kurumsal">
             <FooterLink href={routes.about}>Hakkımızda</FooterLink>
             <FooterLink href={routes.technology}>Teknoloji ve Yetkinlikler</FooterLink>
-            <FooterLink href={routes.contact}>İletişim</FooterLink>
+            <FooterLink href={routes.contact}>Teklif Al / İletişim</FooterLink>
             {socials.map((s) => (
               <li key={s.key}>
                 <a
