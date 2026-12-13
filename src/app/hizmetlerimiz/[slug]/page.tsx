@@ -11,6 +11,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { serviceIcons } from "@/components/ui/icons";
+import { Photo } from "@/components/visuals/Photo";
+import { serviceMedia } from "@/content/media";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -49,8 +51,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
     <>
       <JsonLd data={serviceSchema} />
       <PageHero
-        eyebrow={`${service.index} · ${service.titleEn}`}
-        eyebrowLang="en"
+        eyebrow={`Hizmetlerimiz · ${service.index}`}
         title={service.title}
         description={service.summary}
         crumbs={[
@@ -58,9 +59,10 @@ export default async function ServiceDetailPage({ params }: PageProps<"/hizmetle
           { label: service.title, href: `${routes.services}/${service.slug}` },
         ]}
         aside={
-          <div className="hidden justify-end lg:flex">
-            <span className="flex size-40 items-center justify-center rounded-[32px] border border-white/10 bg-gradient-to-br from-electric-500/20 to-violet-500/10">
-              <Icon className="size-16 text-white" strokeWidth={1.1} aria-hidden />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-white/10">
+            <Photo media={serviceMedia(service.slug)} sizes="(min-width:1024px) 40vw, 100vw" priority />
+            <span className="absolute bottom-5 left-5 flex size-14 items-center justify-center rounded-2xl bg-white/95 text-electric-600 shadow-lg">
+              <Icon className="size-7" strokeWidth={1.5} aria-hidden />
             </span>
           </div>
         }

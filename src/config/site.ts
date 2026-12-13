@@ -91,7 +91,7 @@ export const analyticsConfig = {
 
 export function hasAnyContactInfo() {
   const c = siteConfig.contact;
-  return Boolean(c.email || c.phone || c.address);
+  return Boolean(c.email || c.phone || c.address || c.whatsapp);
 }
 
 export function socialLinks() {

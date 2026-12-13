@@ -24,7 +24,7 @@ export const projects: Project[] = [
     slug: "stratdef-ai",
     name: "StratDef AI",
     visual: "terrain",
-    categories: ["Artificial Intelligence", "Defense Technology", "Decision Support Systems"],
+    categories: ["Yapay Zekâ", "Savunma Teknolojileri", "Karar Destek Sistemleri"],
     status: "Geliştirme ve doğrulama aşamasında",
     statusTone: "validation",
     summary:
@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Karar vericiye gerekçeleriyle birlikte seçenek sunan çıktı yapısı",
       "Temsili veri setleriyle kademeli doğrulama",
     ],
-    stack: ["Python", "Machine Learning", "Coğrafi veri (DEM / raster)"],
+    stack: ["Python", "Makine Öğrenmesi", "Coğrafi veri (DEM / raster)"],
     statusNote:
       "StratDef AI tamamlanmış ticari bir ürün değildir. Proje geliştirme ve doğrulama aşamasındadır; özellikler ve kapsam doğrulama çalışmalarına göre şekillenmektedir.",
     relatedServices: ["yapay-zeka-ve-makine-ogrenmesi", "veri-ve-akilli-sistemler"],
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     slug: "yakinda",
     name: "Yakında",
     visual: "map",
-    categories: ["Digital Platform", "Marketplace", "Location-Based Services"],
+    categories: ["Dijital Platform", "Pazar Yeri", "Konum Tabanlı Hizmetler"],
     status: "MVP · Geliştirme aşamasında",
     statusTone: "mvp",
     summary:
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     slug: "manifest-business-os",
     name: "Manifest Business OS",
     visual: "modules",
-    categories: ["Business Software", "AI", "SaaS", "Automation"],
+    categories: ["İşletme Yazılımı", "Yapay Zekâ", "SaaS", "Otomasyon"],
     status: "Ürün geliştirme aşamasında",
     statusTone: "development",
     summary:
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       { name: "Growth Engine", text: "Pazarlama ve büyüme aktivitelerinin planlanması ve izlenmesi.", status: "Geliştirme aşamasında" },
       { name: "Operations Dashboard", text: "Operasyonel göstergelerin tek ekranda izlenmesi.", status: "Geliştirme aşamasında" },
     ],
-    stack: ["TypeScript", "LLM / Generative AI", "Workflow Automation", "REST APIs"],
+    stack: ["TypeScript", "Üretken Yapay Zekâ (LLM)", "İş Akışı Otomasyonu", "REST API"],
     statusNote:
       "Manifest Business OS bir iç ürün geliştirme çalışmasıdır. Modüller geliştirme aşamasındadır ve henüz ticari kullanıma açık değildir.",
     relatedServices: ["is-surecleri-otomasyonu", "yapay-zeka-ve-makine-ogrenmesi", "ozel-yazilim-gelistirme"],

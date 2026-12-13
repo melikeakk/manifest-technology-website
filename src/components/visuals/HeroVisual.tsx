@@ -5,22 +5,22 @@ import { motion, useReducedMotion } from "framer-motion";
 type Chip = { id: string; x: number; y: number; w: number; label: string; accent?: boolean };
 
 const layers = [
-  { y: 92, label: "01 · INTERFACE" },
-  { y: 212, label: "02 · SERVICES & APIs" },
-  { y: 332, label: "03 · DATA" },
-  { y: 452, label: "04 · INTELLIGENCE" },
+  { y: 92, label: "01 · ARAYÜZ" },
+  { y: 212, label: "02 · SERVİS & API" },
+  { y: 332, label: "03 · VERİ" },
+  { y: 452, label: "04 · ZEKÂ" },
 ];
 
 const chips: Chip[] = [
   { id: "web", x: 168, y: 92, w: 96, label: "Web" },
-  { id: "mobile", x: 300, y: 92, w: 96, label: "Mobile" },
-  { id: "panel", x: 432, y: 92, w: 96, label: "Dashboard" },
-  { id: "api", x: 234, y: 212, w: 124, label: "API Gateway" },
-  { id: "auto", x: 390, y: 212, w: 124, label: "Automation" },
-  { id: "pg", x: 168, y: 332, w: 104, label: "Relational" },
-  { id: "geo", x: 300, y: 332, w: 104, label: "Geospatial" },
-  { id: "evt", x: 432, y: 332, w: 104, label: "Events" },
-  { id: "ai", x: 300, y: 452, w: 250, label: "Models · LLM · Decision Support", accent: true },
+  { id: "mobile", x: 300, y: 92, w: 96, label: "Mobil" },
+  { id: "panel", x: 432, y: 92, w: 96, label: "Yönetim Paneli" },
+  { id: "api", x: 234, y: 212, w: 124, label: "API Katmanı" },
+  { id: "auto", x: 390, y: 212, w: 124, label: "Otomasyon" },
+  { id: "pg", x: 168, y: 332, w: 104, label: "İlişkisel Veri" },
+  { id: "geo", x: 300, y: 332, w: 104, label: "Coğrafi Veri" },
+  { id: "evt", x: 432, y: 332, w: 104, label: "Olaylar" },
+  { id: "ai", x: 300, y: 452, w: 250, label: "Modeller · LLM · Karar Destek", accent: true },
 ];
 
 const byId = Object.fromEntries(chips.map((c) => [c.id, c]));
@@ -51,7 +51,7 @@ export function HeroVisual() {
   return (
     <div className="relative aspect-square w-full max-w-[560px]">
       <div className="absolute inset-0 rounded-[28px] border border-white/10 bg-gradient-to-b from-navy-800/60 to-navy-950/40 backdrop-blur-sm" />
-      <svg viewBox="0 0 560 560" className="relative h-full w-full" role="img" aria-label="Arayüz, servis, veri ve yapay zekâ katmanlarından oluşan yazılım mimarisi görseli">
+      <svg viewBox="0 0 560 560" className="relative h-full w-full" role="img" aria-label="Arayüz, servis, veri ve yapay zekâ katmanlarından oluşan yazılım mimarisi şeması">
         <defs>
           <linearGradient id="hv-accent" x1="0" x2="1">
             <stop offset="0" stopColor="#2F6BFF" />
@@ -72,7 +72,7 @@ export function HeroVisual() {
         {/* top bar */}
         <g fontFamily="JetBrains Mono, monospace" fontSize="10" fill="rgba(255,255,255,0.45)">
           <circle cx="30" cy="30" r="3.5" fill="#2F6BFF" />
-          <text x="42" y="33.5" letterSpacing="1.5">SYSTEM ARCHITECTURE</text>
+          <text x="42" y="33.5" letterSpacing="1.5">SİSTEM MİMARİSİ</text>
           <text x="530" y="33.5" textAnchor="end" letterSpacing="1.5">v1.0</text>
         </g>
         <line x1="20" y1="52" x2="540" y2="52" stroke="rgba(255,255,255,0.08)" />
@@ -156,11 +156,11 @@ export function HeroVisual() {
         {/* readout */}
         <g fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="rgba(255,255,255,0.4)" letterSpacing="1">
           <line x1="20" y1="508" x2="540" y2="508" stroke="rgba(255,255,255,0.08)" />
-          <text x="34" y="533">DISCOVER</text>
-          <text x="150" y="533">DESIGN</text>
-          <text x="250" y="533">ENGINEER</text>
-          <text x="364" y="533">DEPLOY</text>
-          <text x="530" y="533" textAnchor="end" fill="#8FB0FF">● EVOLVE</text>
+          <text x="34" y="533">KEŞİF</text>
+          <text x="150" y="533">TASARIM</text>
+          <text x="250" y="533">GELİŞTİRME</text>
+          <text x="364" y="533">YAYIN</text>
+          <text x="530" y="533" textAnchor="end" fill="#8FB0FF">● GELİŞİM</text>
         </g>
       </svg>
     </div>

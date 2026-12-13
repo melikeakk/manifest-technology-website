@@ -7,6 +7,11 @@ import { hasAnyContactInfo, siteConfig } from "@/config/site";
 import { quoteDeliveryConfig } from "@/lib/quote/server/config";
 import { PageHero } from "@/components/layout/PageHero";
 import { QuoteForm } from "@/components/quote/QuoteForm";
+import { Photo } from "@/components/visuals/Photo";
+import { media } from "@/content/media";
+import { FaWhatsapp } from "react-icons/fa6";
+import { SocialLinks } from "@/components/brand/SocialLinks";
+import { formatWhatsappNumber, whatsappHref } from "@/lib/whatsapp";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = buildMetadata({
@@ -42,6 +47,7 @@ function FormFallback() {
 export default function ContactPage() {
   const { email, phone, address, workingHours } = siteConfig.contact;
   const configured = quoteDeliveryConfig().any;
+  const wa = whatsappHref("Merhaba, Manifest Technology web sitesinden ulaşıyorum. Bir proje hakkında görüşmek istiyorum.");
   return (
     <>
       <PageHero
@@ -53,6 +59,9 @@ export default function ContactPage() {
       <section className="section bg-paper">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="order-2 space-y-6 lg:order-1">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <Photo media={media.pages.contact} sizes="(min-width:1024px) 35vw, 100vw" iconScale="sm" />
+            </div>
             <Reveal className="rounded-2xl border border-line bg-mist p-8">
               <MessagesSquare className="size-7 text-electric-500" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-6 text-2xl font-semibold">Talebinizden sonra</h2>
@@ -93,6 +102,14 @@ export default function ContactPage() {
                       <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-electric-600">{phone}</a>
                     </li>
                   )}
+                  {wa && (
+                    <li className="flex items-center gap-3">
+                      <FaWhatsapp className="size-4 text-[#25D366]" aria-hidden />
+                      <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-electric-600">
+                        WhatsApp: {formatWhatsappNumber()}
+                      </a>
+                    </li>
+                  )}
                   {address && (
                     <li className="flex items-start gap-3">
                       <MapPin className="mt-0.5 size-4 text-electric-500" aria-hidden />
@@ -106,6 +123,9 @@ export default function ContactPage() {
                     </li>
                   )}
                 </ul>
+                <div className="mt-6 border-t border-line pt-6">
+                  <SocialLinks tone="dark" />
+                </div>
               </Reveal>
             )}
           </div>

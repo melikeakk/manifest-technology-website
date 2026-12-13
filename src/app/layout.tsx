@@ -7,6 +7,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
+import { WhatsAppFab } from "@/components/contact/WhatsAppFab";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { Analytics } from "@/components/consent/Analytics";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -60,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/manifest-mark.svg`,
+    logo: `${siteConfig.url}/brand/manifest-icon-512.png`,
     description: siteConfig.description,
     slogan: siteConfig.taglineEn,
     knowsAbout: ["Yapay zekâ", "Yazılım geliştirme", "İş süreçleri otomasyonu", "Dijital dönüşüm", "Coğrafi veri sistemleri"],
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="icerik">{children}</main>
         <Footer />
         <MobileQuoteBar />
+        <WhatsAppFab />
         <CookieConsent enabled={trackingEnabled} />
         <Analytics gaId={analyticsConfig.gaId} pixelId={analyticsConfig.metaPixelId} />
       </body>

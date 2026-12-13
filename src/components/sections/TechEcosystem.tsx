@@ -38,7 +38,7 @@ export function TechEcosystem({ showUsage = false }: { showUsage?: boolean }) {
                               href={`${routes.projects}/${slug}`}
                               className="rounded-full bg-electric-500/10 px-2 py-0.5 text-[11.5px] font-medium text-electric-600 hover:bg-electric-500/20"
                             >
-                              {projectName(slug)}
+                              Proje: {projectName(slug)}
                             </Link>
                           ))}
                         </p>

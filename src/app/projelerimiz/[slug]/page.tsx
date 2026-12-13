@@ -41,7 +41,6 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
     <>
       <PageHero
         eyebrow={project.categories.join(" / ")}
-        eyebrowLang="en"
         title={project.name}
         description={project.summary}
         crumbs={[
@@ -64,19 +63,19 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
         <div className="container-x grid gap-16 lg:grid-cols-[1.5fr_1fr]">
           <div>
             <Reveal>
-              <p className="eyebrow mb-5 text-electric-600">Proje hakkında</p>
+              <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">Proje Hakkında</h2>
               {project.description.map((d) => (
                 <p key={d} className="mb-6 text-lg leading-relaxed text-ink/85">{d}</p>
               ))}
             </Reveal>
 
             <Reveal className="mt-14">
-              <p className="eyebrow mb-5 text-electric-600">Problem</p>
+              <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">Çözülen Problem</h2>
               <p className="text-[17px] leading-relaxed text-slate-text">{project.problem}</p>
             </Reveal>
 
             <Reveal className="mt-14">
-              <p className="eyebrow mb-6 text-electric-600">Yaklaşım</p>
+              <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">Yaklaşımımız</h2>
               <ol className="space-y-4">
                 {project.approach.map((a, i) => (
                   <li key={a} className="flex gap-4 border-b border-line pb-4">
@@ -89,11 +88,11 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
 
             {project.modules && (
               <Reveal className="mt-14">
-                <p className="eyebrow mb-6 text-electric-600">Modüller</p>
+                <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">Modüller</h2>
                 <ul className="grid gap-4 sm:grid-cols-2">
                   {project.modules.map((m) => (
                     <li key={m.name} className="rounded-2xl border border-line p-6">
-                      <p className="font-semibold text-ink">{m.name}</p>
+                      <p className="text-lg font-bold text-ink">{m.name}</p>
                       <p className="mt-2 text-[14.5px] leading-relaxed text-slate-text">{m.text}</p>
                       <p className="mt-4 font-mono text-[11px] tracking-wide text-violet-500">● {m.status}</p>
                     </li>
@@ -107,15 +106,15 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
             <Reveal className="rounded-2xl border border-line bg-mist p-7">
               <dl className="space-y-6">
                 <div>
-                  <dt className="eyebrow text-slate-text/70">Kategori</dt>
+                  <dt className="text-[15px] font-bold text-ink">Kategori</dt>
                   <dd className="mt-2 text-[15px] text-ink">{project.categories.join(" · ")}</dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-slate-text/70">Proje durumu</dt>
+                  <dt className="text-[15px] font-bold text-ink">Proje Durumu</dt>
                   <dd className="mt-2"><StatusBadge label={project.status} tone={project.statusTone} /></dd>
                 </div>
                 <div>
-                  <dt className="eyebrow mb-3 text-slate-text/70">Teknik kapsam</dt>
+                  <dt className="mb-3 text-[15px] font-bold text-ink">Teknik Kapsam</dt>
                   <dd>
                     <ul className="space-y-2">
                       {project.scope.map((s) => (
@@ -128,7 +127,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
                   </dd>
                 </div>
                 <div>
-                  <dt className="eyebrow mb-3 text-slate-text/70">Teknolojiler</dt>
+                  <dt className="mb-3 text-[15px] font-bold text-ink">Teknolojiler</dt>
                   <dd className="flex flex-wrap gap-2">
                     {project.stack.map((t) => (
                       <span key={t} className="rounded-full border border-line bg-white px-3 py-1 font-mono text-[12px] text-ink/80">{t}</span>
@@ -140,7 +139,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
 
             {recognitions.length > 0 && (
               <Reveal className="rounded-2xl border border-line p-7">
-                <p className="eyebrow mb-4 text-slate-text/70">Program</p>
+                <p className="mb-4 text-[15px] font-bold text-ink">Program</p>
                 <ul className="space-y-3">
                   {recognitions.map((r) => (
                     <li key={r.label} className="flex gap-3 text-[14.5px] text-ink/85">
@@ -159,7 +158,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
 
             {relatedServices.length > 0 && (
               <Reveal className="rounded-2xl border border-line p-7">
-                <p className="eyebrow mb-4 text-slate-text/70">İlgili hizmetler</p>
+                <p className="mb-4 text-[15px] font-bold text-ink">İlgili Hizmetler</p>
                 <ul className="space-y-2">
                   {relatedServices.map((s) => (
                     <li key={s.slug}>

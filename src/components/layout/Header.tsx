@@ -140,7 +140,6 @@ export function Header() {
                         <Icon className="mt-0.5 size-5 shrink-0 text-electric-500" strokeWidth={1.6} aria-hidden />
                         <span>
                           <span className="block text-[14.5px] font-medium text-ink">{s.title}</span>
-                          <span className="mt-1 block font-mono text-[10.5px] tracking-wide text-slate-text/80">{s.titleEn}</span>
                         </span>
                       </Link>
                     </li>

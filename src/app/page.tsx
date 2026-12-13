@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { ArrowDown } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 import { routes } from "@/config/navigation";
 import { projects } from "@/content/projects";
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { HeroSlider } from "@/components/sections/HeroSlider";
 import { HeroVisual } from "@/components/visuals/HeroVisual";
+import { slides } from "@/content/slides";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { TechEcosystem } from "@/components/sections/TechEcosystem";
@@ -37,56 +36,23 @@ export default function HomePage() {
   const [first, ...rest] = projects;
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="grid-lines-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black_15%,transparent_70%)]" />
-        <div className="pointer-events-none absolute top-[-15%] right-[-5%] h-[640px] w-[640px] rounded-full bg-electric-500/20 blur-[140px]" />
-        <div className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[520px] w-[520px] rounded-full bg-violet-500/12 blur-[140px]" />
-        <div className="container-x relative grid min-h-[100svh] items-center gap-14 pt-32 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-28">
-          <Reveal>
-            <p lang="en" className="eyebrow mb-8 inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-white/70">
-              <span className="size-1.5 rounded-full bg-electric-400" />
-              {siteConfig.taglineEn}
-            </p>
-            <h1 className="text-[2.75rem] leading-[1.02] font-semibold sm:text-6xl lg:text-[5rem]">
-              Teknolojiyle <span className="text-gradient">geleceği</span> inşa ediyoruz.
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
-              Yapay zekâ, yazılım mühendisliği ve akıllı otomasyon çözümleriyle fikirleri ölçeklenebilir dijital sistemlere dönüştürüyoruz.
-            </p>
-            <div className="mt-11 flex flex-col gap-3 sm:flex-row">
-              <QuoteButton source="anasayfa-hero">Teklif Al</QuoteButton>
-              <ButtonLink href={routes.services} variant="ghost-light">
-                Çözümlerimizi Keşfedin
-              </ButtonLink>
-            </div>
-            <p className="mt-5 text-[14px] text-white/50">
-              Bir sorunuz mu var?{" "}
-              <Link href={routes.contact} className="text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
-                Bizimle İletişime Geçin
-              </Link>
-            </p>
-            <a href="#tanitim" className="mt-16 hidden items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-white/40 uppercase hover:text-white/70 lg:inline-flex">
-              <ArrowDown className="size-3.5" aria-hidden /> Keşfetmeye başlayın
-            </a>
-          </Reveal>
-          <div className="flex justify-center lg:justify-end">
-            <HeroVisual />
-          </div>
-        </div>
-      </section>
+      {/* HERO — slayt */}
+      <HeroSlider slides={slides} />
 
       {/* KISA ŞİRKET TANITIMI */}
       <section id="tanitim" className="section bg-paper">
         <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
-            <p className="eyebrow mb-5 flex items-center gap-3 text-electric-600">
+            <p lang="en" className="eyebrow mb-5 flex items-center gap-3 text-electric-600">
               <span className="h-px w-8 bg-electric-500/60" />
               Manifest Technology
             </p>
             <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.6rem] lg:text-[3.1rem]">
-              Teknolojiyi gerçek problemlere dönüştürüyoruz.
+              Teknolojiyi gerçek problemlerin çözümüne dönüştürüyoruz.
             </h2>
+            <div className="mt-10 flex justify-center rounded-[28px] bg-navy-950 p-3 sm:p-5">
+              <HeroVisual />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-xl leading-relaxed text-ink/85">
@@ -119,7 +85,7 @@ export default function HomePage() {
             description="Yapay zekâdan özel yazılıma, süreç otomasyonundan dijital dönüşüme kadar işletmelerin ve kurumların ihtiyaçlarına uçtan uca çözümler geliştiriyoruz."
             action={<ButtonLink href={routes.services} variant="ghost-dark">Tüm hizmetler</ButtonLink>}
           />
-          <div className="mt-16 bg-white">
+          <div className="mt-16">
             <ServicesGrid source="anasayfa-hizmetler" />
           </div>
         </div>

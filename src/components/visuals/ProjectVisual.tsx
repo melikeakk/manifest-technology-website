@@ -47,23 +47,23 @@ function Terrain() {
       {ringsB.map((d, i) => (
         <path key={`b${i}`} d={d} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
       ))}
-      <path d="M70 380 C 190 330, 230 260, 330 250 S 480 300, 560 300" fill="none" stroke="url(#pv-t)" strokeWidth="2" strokeDasharray="6 6" />
+      <path d="M130 370 C 220 330, 250 262, 330 250 S 470 300, 540 300" fill="none" stroke="url(#pv-t)" strokeWidth="2" strokeDasharray="6 6" />
       {[
-        [70, 380, "A"],
+        [130, 370, "A"],
         [330, 250, "B"],
-        [560, 300, "C"],
+        [540, 300, "C"],
       ].map(([x, y, l]) => (
         <g key={l as string}>
           <circle cx={x as number} cy={y as number} r="14" fill="rgba(47,107,255,0.15)" />
           <circle cx={x as number} cy={y as number} r="4.5" fill="#fff" />
-          <text x={(x as number) + 14} y={(y as number) - 12} fontFamily="JetBrains Mono, monospace" fontSize="11" fill="rgba(255,255,255,0.7)">
-            {`OPT-${l}`}
+          <text x={(x as number) + (l === "C" ? -14 : 14)} y={(y as number) - 14} textAnchor={l === "C" ? "end" : "start"} fontFamily="JetBrains Mono, monospace" fontSize="11" fill="rgba(255,255,255,0.75)">
+            {`SEÇENEK ${l}`}
           </text>
         </g>
       ))}
       <g fontFamily="JetBrains Mono, monospace" fontSize="10" fill="rgba(255,255,255,0.4)" letterSpacing="1">
-        <text x="24" y="32">DEM · RASTER · 30m</text>
-        <text x="696" y="32" textAnchor="end">ELEV ▲ 1,284</text>
+        <text x="110" y="40">DEM · RASTER · 30 m</text>
+        <text x="610" y="40" textAnchor="end">YÜKSELTİ ▲ 1.284 m</text>
       </g>
     </svg>
   );
@@ -105,8 +105,8 @@ function MapGrid() {
       <circle cx="360" cy="230" r="7" fill="#fff" />
       <circle cx="360" cy="230" r="13" fill="none" stroke="#fff" strokeOpacity="0.5" />
       <g fontFamily="JetBrains Mono, monospace" fontSize="10" fill="rgba(255,255,255,0.45)" letterSpacing="1">
-        <text x="24" y="32">ST_DWithin(r = 2km)</text>
-        <text x="696" y="32" textAnchor="end">6 SONUÇ</text>
+        <text x="110" y="40">YAKINLIK ARAMASI · r = 2 km</text>
+        <text x="610" y="40" textAnchor="end">6 SONUÇ</text>
         <text x="528" y="234">2 km</text>
       </g>
     </svg>
@@ -131,10 +131,10 @@ function Modules() {
         <rect x="370" y="230" width="290" height="150" rx="14" />
       </g>
       <g fontFamily="JetBrains Mono, monospace" fontSize="10" fill="rgba(255,255,255,0.5)" letterSpacing="1">
-        <text x="80" y="88">CUSTOMER & CRM</text>
-        <text x="390" y="88">AI SALES ASSISTANT</text>
-        <text x="80" y="258">GROWTH ENGINE</text>
-        <text x="390" y="258">OPERATIONS</text>
+        <text x="80" y="88">MÜŞTERİ & CRM</text>
+        <text x="390" y="88">YZ SATIŞ ASİSTANI</text>
+        <text x="80" y="258">BÜYÜME</text>
+        <text x="390" y="258">OPERASYON</text>
       </g>
       {/* CRM rows */}
       {[0, 1, 2, 3].map((i) => (

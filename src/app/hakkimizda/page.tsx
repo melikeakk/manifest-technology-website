@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Eye, Target } from "lucide-react";
+import { Building2, Eye, Target } from "lucide-react";
+import { media } from "@/content/media";
+import { Photo } from "@/components/visuals/Photo";
 import { buildMetadata } from "@/lib/metadata";
 import { routes } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -15,6 +17,36 @@ export const metadata: Metadata = buildMetadata({
     "Yapay zekâ ve yazılım mühendisliğiyle gerçek problemlere değer üreten bir teknoloji şirketiyiz. Vizyonumuz, misyonumuz ve çalışma yaklaşımımız.",
   path: routes.about,
 });
+
+const pillars = [
+  {
+    title: "Misyonumuz",
+    Icon: Target,
+    media: media.about.mission,
+    body: [
+      "İşletmelerin ve kurumların dijital dönüşümünü destekleyen, güvenilir, ölçeklenebilir ve sürdürülebilir teknoloji çözümleri üretmek.",
+      "Her projede doğru problemi tanımlamayı, ölçülebilir hedefler koymayı ve uzun vadede bakımı kolay sistemler kurmayı esas alırız.",
+    ],
+  },
+  {
+    title: "Vizyonumuz",
+    Icon: Eye,
+    media: media.about.vision,
+    body: [
+      "Yapay zekâ ve yazılım mühendisliğinin gücünü kullanarak gerçek dünya problemlerine değer üreten teknolojiler geliştirmek.",
+      "Türkiye'den başlayarak uluslararası ölçekte güvenilen bir teknoloji şirketi olmayı hedefliyoruz.",
+    ],
+  },
+  {
+    title: "Hakkımızda",
+    Icon: Building2,
+    media: media.about.company,
+    body: [
+      "Manifest Technology; yapay zekâ, yazılım geliştirme, dijital dönüşüm ve akıllı otomasyon alanlarında işletmelere ve kurumlara çözümler geliştiren bir teknoloji şirketidir.",
+      "İhtiyaç analizi, yazılım tasarımı, geliştirme ve teknoloji entegrasyonunu tek bir süreç olarak ele alıyor; karar destek, konum tabanlı platform ve işletme yazılımı alanlarında kendi ürünlerimizi de geliştiriyoruz.",
+    ],
+  },
+];
 
 const principles = [
   {
@@ -40,25 +72,39 @@ export default function AboutPage() {
         title="Yapay zekâ ve yazılım mühendisliğini değere dönüştürüyoruz."
         description="Manifest Technology; yapay zekâ, yazılım geliştirme, dijital dönüşüm ve akıllı otomasyon teknolojileriyle işletmelerin ve kurumların ihtiyaçlarına yönelik dijital çözümler geliştiren bir teknoloji şirketidir."
         crumbs={[{ label: "Hakkımızda", href: routes.about }]}
+        aside={
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[24px] border border-white/10 lg:block">
+            <Photo media={media.about.hero} sizes="40vw" priority />
+          </div>
+        }
       />
 
       <section className="section bg-paper">
-        <div className="container-x grid gap-6 lg:grid-cols-2">
-          <Reveal className="relative overflow-hidden rounded-[24px] bg-navy-950 p-10 text-white lg:p-14">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-electric-500/25 blur-[90px]" />
-            <Eye className="relative size-8 text-electric-300" strokeWidth={1.4} aria-hidden />
-            <p className="eyebrow relative mt-10 text-electric-300">Vizyon</p>
-            <p className="relative mt-4 font-display text-2xl leading-snug font-medium sm:text-3xl">
-              Yapay zekâ ve yazılım mühendisliğinin gücünü kullanarak gerçek dünya problemlerine değer üreten teknolojiler geliştirmek.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="relative overflow-hidden rounded-[24px] border border-line bg-mist p-10 lg:p-14">
-            <Target className="size-8 text-electric-500" strokeWidth={1.4} aria-hidden />
-            <p className="eyebrow mt-10 text-electric-600">Misyon</p>
-            <p className="mt-4 font-display text-2xl leading-snug font-medium text-ink sm:text-3xl">
-              İşletmelerin ve kurumların dijital dönüşümünü destekleyen, güvenilir, ölçeklenebilir ve sürdürülebilir teknoloji çözümleri üretmek.
-            </p>
-          </Reveal>
+        <div className="container-x">
+          <ul className="grid gap-6 lg:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.title} delay={i * 0.08}>
+                <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-white">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Photo media={p.media} sizes="(min-width:1024px) 33vw, 100vw" iconScale="sm" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent" />
+                    <span className="absolute bottom-5 left-6 flex size-12 items-center justify-center rounded-xl bg-white/95 text-electric-600">
+                      <p.Icon className="size-6" strokeWidth={1.6} aria-hidden />
+                    </span>
+                    <span className="absolute right-6 bottom-6 font-mono text-[13px] text-white/85">0{i + 1}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-8">
+                    <h2 className="text-2xl font-bold text-ink sm:text-[1.75rem]">{p.title}</h2>
+                    {p.body.map((t) => (
+                      <p key={t} className="mt-4 text-[16px] leading-relaxed text-slate-text">
+                        {t}
+                      </p>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -68,7 +114,7 @@ export default function AboutPage() {
             <p className="eyebrow mb-5 text-electric-600">Yaklaşımımız</p>
             <h2 className="text-3xl leading-tight font-semibold sm:text-4xl">Teknolojiyi bir amaç değil, bir araç olarak görüyoruz.</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-slate-text">
-              Marka mesajımız “We Engineer Intelligent Solutions.” bu anlayışı özetler: Akıllı çözümler, iyi tanımlanmış bir problemden ve sağlam bir mühendislik sürecinden doğar.
+              Marka mesajımız <span lang="en">“We Engineer Intelligent Solutions”</span> (akıllı çözümler tasarlıyoruz) bu anlayışı özetler: Akıllı çözümler, iyi tanımlanmış bir problemden ve sağlam bir mühendislik sürecinden doğar.
             </p>
           </Reveal>
           <div className="divide-y divide-line border-y border-line">

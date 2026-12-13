@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_DIAMOND, LOGO_SUB, LOGO_SUB_TRANSFORM, LOGO_VIEWBOX, LOGO_WORD } from "@/components/brand/logo-paths";
 
 export const alt = "Manifest Technology — We Engineer Intelligent Solutions.";
 export const size = { width: 1200, height: 630 };
@@ -19,28 +20,19 @@ export default function OgImage() {
           color: "white",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <div
-            style={{
-              width: 76,
-              height: 76,
-              borderRadius: 18,
-              background: "linear-gradient(135deg, #2F6BFF, #7B5CFF)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="56" height="56" viewBox="0 0 48 48">
-              <path d="M13 34V14.5L24 26.5L35 14.5V34" fill="none" stroke="#fff" strokeWidth="3.2" />
-              <circle cx="24" cy="26.5" r="3" fill="#0A1230" stroke="#fff" strokeWidth="1.8" />
-            </svg>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: -1 }}>Manifest</div>
-            <div style={{ fontSize: 16, letterSpacing: 6, opacity: 0.6 }}>TECHNOLOGY</div>
-          </div>
-        </div>
+        <svg width="330" height="108" viewBox={LOGO_VIEWBOX}>
+          <defs>
+            <linearGradient id="d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#2F6BFF" />
+              <stop offset="1" stopColor="#7B5CFF" />
+            </linearGradient>
+          </defs>
+          <path d={LOGO_WORD} fill="#FFFFFF" />
+          <path d={LOGO_DIAMOND} fill="url(#d)" />
+          <g transform={LOGO_SUB_TRANSFORM}>
+            <path d={LOGO_SUB} fill="rgba(255,255,255,0.6)" />
+          </g>
+        </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05 }}>We Engineer</div>
           <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05, color: "#8FB0FF" }}>

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
 import { routes } from "@/config/navigation";
 import { PageHero } from "@/components/layout/PageHero";
+import { HeroVisual } from "@/components/visuals/HeroVisual";
+import { Photo } from "@/components/visuals/Photo";
+import { media } from "@/content/media";
 import { TechEcosystem } from "@/components/sections/TechEcosystem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -41,6 +44,11 @@ export default function TechnologyPage() {
         title="Doğru iş için doğru teknoloji."
         description="Teknoloji seçimlerimizi trendlere göre değil; projenin ihtiyacına, ölçeklenebilirliğe ve uzun vadeli bakım kolaylığına göre yapıyoruz. Aşağıda yalnızca projelerimizde fiilen kullandığımız teknolojiler yer alır."
         crumbs={[{ label: "Teknoloji", href: routes.technology }]}
+        aside={
+          <div className="hidden justify-end lg:flex">
+            <HeroVisual />
+          </div>
+        }
       />
       <section className="section bg-paper">
         <div className="container-x">
@@ -57,6 +65,17 @@ export default function TechnologyPage() {
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className="bg-paper pb-4">
+        <div className="container-x">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-[24px]">
+            <Photo media={media.pages.technology} sizes="(min-width:1240px) 1200px, 100vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
+            <p className="absolute bottom-6 left-6 max-w-md text-lg font-semibold text-white sm:bottom-8 sm:left-8 sm:text-2xl">
+              Güvenilir altyapı, ölçeklenebilir mimari.
+            </p>
+          </div>
         </div>
       </section>
       <section className="section bg-mist">

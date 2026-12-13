@@ -1,24 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { siteConfig, socialLinks } from "@/config/site";
+import { siteConfig } from "@/config/site";
+import { FaWhatsapp } from "react-icons/fa6";
+import { SocialLinks } from "@/components/brand/SocialLinks";
+import { formatWhatsappNumber, whatsappHref } from "@/lib/whatsapp";
 import { legalNav, routes } from "@/config/navigation";
 import { services } from "@/content/services";
 import { projects } from "@/content/projects";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
-const socialLabels: Record<string, string> = {
-  linkedin: "LinkedIn",
-  github: "GitHub",
-  instagram: "Instagram",
-  x: "X",
-  youtube: "YouTube",
-};
-
 export function Footer() {
   const year = new Date().getFullYear();
   const { email, phone, address } = siteConfig.contact;
-  const socials = socialLinks();
+  const wa = whatsappHref();
 
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
@@ -29,7 +24,10 @@ export function Footer() {
             <Logo tone="light" />
             <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-white/55">{siteConfig.tagline}</p>
             <p lang="en" className="mt-2 font-mono text-[11px] tracking-[0.18em] text-white/35 uppercase">{siteConfig.taglineEn}</p>
-            {(email || phone || address) && (
+            <div className="mt-8">
+              <SocialLinks tone="light" />
+            </div>
+            {(email || phone || address || wa) && (
               <ul className="mt-8 space-y-3 text-[14px] text-white/70">
                 {email && (
                   <li className="flex items-center gap-3">
@@ -41,6 +39,14 @@ export function Footer() {
                   <li className="flex items-center gap-3">
                     <Phone className="size-4 text-electric-300" aria-hidden />
                     <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-white">{phone}</a>
+                  </li>
+                )}
+                {wa && (
+                  <li className="flex items-center gap-3">
+                    <FaWhatsapp className="size-4 text-electric-300" aria-hidden />
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                      {formatWhatsappNumber()}
+                    </a>
                   </li>
                 )}
                 {address && (
@@ -70,19 +76,6 @@ export function Footer() {
             <FooterLink href={routes.about}>Hakkımızda</FooterLink>
             <FooterLink href={routes.technology}>Teknoloji ve Yetkinlikler</FooterLink>
             <FooterLink href={routes.contact}>Teklif Al / İletişim</FooterLink>
-            {socials.map((s) => (
-              <li key={s.key}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[14px] text-white/55 transition-colors hover:text-white"
-                >
-                  {socialLabels[s.key] ?? s.key}
-                  <ArrowUpRight className="size-3" aria-hidden />
-                </a>
-              </li>
-            ))}
           </FooterCol>
         </div>
 

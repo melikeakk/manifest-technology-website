@@ -34,7 +34,7 @@ export const techCategories: TechCategory[] = [
     description: "Hızlı, erişilebilir ve arama motorlarına uygun web deneyimleri.",
     items: [
       { name: "React", note: "Bileşen tabanlı kullanıcı arayüzleri", usedIn: ["yakinda"] },
-      { name: "Next.js", note: "Sunucu taraflı render, SEO ve performans", usedIn: ["yakinda"] },
+      { name: "Next.js", note: "Sunucu tarafında sayfa oluşturma (SSR), SEO ve performans", usedIn: ["yakinda"] },
     ],
   },
   {
@@ -44,7 +44,7 @@ export const techCategories: TechCategory[] = [
     description: "Ölçeklenebilir servisler ve sistemler arası entegrasyon.",
     items: [
       { name: "Node.js", note: "API servisleri ve iş mantığı", usedIn: ["yakinda"] },
-      { name: "REST APIs", note: "Belgelenmiş, güvenli servis arayüzleri", usedIn: ["yakinda"] },
+      { name: "REST API", note: "Belgelenmiş, güvenli servis arayüzleri", usedIn: ["yakinda"] },
     ],
   },
   {
@@ -73,9 +73,9 @@ export const techCategories: TechCategory[] = [
     icon: "sparkles",
     description: "Karar destek, dil modelleri ve iş akışı otomasyonu.",
     items: [
-      { name: "LLM / Generative AI", note: "Dil modeli tabanlı asistanlar ve içerik işleme" },
-      { name: "Machine Learning", note: "Tahminleme ve karar destek modelleri", usedIn: ["stratdef-ai"] },
-      { name: "Workflow Automation", note: "Sistemler arası otomatik iş akışları" },
+      { name: "Üretken Yapay Zekâ (LLM)", note: "Dil modeli tabanlı asistanlar ve içerik işleme" },
+      { name: "Makine Öğrenmesi", note: "Tahminleme ve karar destek modelleri", usedIn: ["stratdef-ai"] },
+      { name: "İş Akışı Otomasyonu", note: "Sistemler arası otomatik iş akışları" },
     ],
   },
 ];

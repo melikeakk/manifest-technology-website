@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, MessageCircle, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { routes } from "@/config/navigation";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -157,9 +158,10 @@ export function QuoteForm({ configured }: { configured: boolean }) {
               href={buildWhatsAppUrl(siteConfig.contact.whatsapp, status.details)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { cta_location: "teklif-basari", service: status.details.service })}
               className="mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 py-4 text-[14.5px] leading-tight font-semibold sm:px-7 sm:text-[15px] text-[#063b1c] shadow-[0_10px_30px_-12px_rgba(37,211,102,0.8)] transition hover:bg-[#1ebe5b] focus-visible:outline-[#128C7E] sm:w-auto"
             >
-              <MessageCircle className="size-5 shrink-0" strokeWidth={2.2} aria-hidden />
+              <FaWhatsapp className="size-5 shrink-0" aria-hidden />
               WhatsApp Üzerinden İletişime Geç
               <span className="sr-only"> (yeni sekmede açılır)</span>
             </a>

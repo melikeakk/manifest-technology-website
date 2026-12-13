@@ -24,7 +24,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
     <>
       <JsonLd data={schema} />
       <nav aria-label="Sayfa konumu" className="mb-8">
-        <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-white/50 uppercase">
+        <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-white/55">
           {all.map((c, i) => {
             const last = i === all.length - 1;
             return (

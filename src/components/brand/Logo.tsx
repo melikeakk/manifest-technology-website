@@ -1,53 +1,87 @@
 import Link from "next/link";
+import {
+  ICON_DIAMOND,
+  ICON_M,
+  ICON_M_TRANSFORM,
+  LOGO_DIAMOND,
+  LOGO_SUB,
+  LOGO_SUB_TRANSFORM,
+  LOGO_VIEWBOX,
+  LOGO_WORD,
+} from "./logo-paths";
 
-interface MarkProps {
-  size?: number;
+/**
+ * Manifest Technology logosu: "manifest" yazı logosu + i'nin noktasındaki imza elmas.
+ * Glifler vektöre çevrilmiştir; yazı tipi yüklenmese de birebir aynı görünür.
+ */
+export function LogoWordmark({
+  tone = "dark",
+  className = "",
+  title,
+}: {
+  tone?: "dark" | "light";
   className?: string;
   title?: string;
-}
-
-/** Manifest Technology monogramı — vektörel, ölçeklenebilir. */
-export function LogoMark({ size = 36, className, title }: MarkProps) {
+}) {
+  const ink = tone === "light" ? "#FFFFFF" : "#0D1226";
+  const sub = tone === "light" ? "rgba(255,255,255,0.6)" : "#4A5168";
+  const gid = `mt-dia-${tone}`;
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
+      viewBox={LOGO_VIEWBOX}
       className={className}
       role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
       aria-label={title}
+      aria-hidden={title ? undefined : true}
     >
       <defs>
-        <linearGradient id="mt-mark" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2F6BFF" />
           <stop offset="1" stopColor="#7B5CFF" />
         </linearGradient>
       </defs>
-      <rect width="48" height="48" rx="11" fill="url(#mt-mark)" />
-      <path
-        d="M13 34V14.5L24 26.5L35 14.5V34"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="3.2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <circle cx="24" cy="26.5" r="3" fill="#0A1230" stroke="#fff" strokeWidth="1.8" />
+      <path d={LOGO_WORD} fill={ink} />
+      <path d={LOGO_DIAMOND} fill={`url(#${gid})`} />
+      <g transform={LOGO_SUB_TRANSFORM}>
+        <path d={LOGO_SUB} fill={sub} />
+      </g>
     </svg>
   );
 }
 
-export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
-  const main = tone === "light" ? "text-white" : "text-ink";
-  const sub = tone === "light" ? "text-white/55" : "text-slate-text";
+/** Kare uygulama ikonu (m + elmas). */
+export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <Link href="/" aria-label="Manifest Technology — Ana Sayfa" className={`group inline-flex items-center gap-3 ${className}`}>
-      <LogoMark size={34} />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-[17px] font-semibold tracking-[-0.02em] ${main}`}>Manifest</span>
-        <span className={`mt-1 font-mono text-[9.5px] font-medium tracking-[0.28em] ${sub}`}>TECHNOLOGY</span>
-      </span>
+    <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden>
+      <defs>
+        <linearGradient id="mt-icon-dia" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2F6BFF" />
+          <stop offset="1" stopColor="#7B5CFF" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="14" fill="#0A1230" />
+      <g transform={ICON_M_TRANSFORM}>
+        <path d={ICON_M} fill="#FFFFFF" />
+      </g>
+      <path d={ICON_DIAMOND} fill="url(#mt-icon-dia)" />
+    </svg>
+  );
+}
+
+/** Marka elması — sitede vurgu öğesi olarak kullanılır. */
+export function Diamond({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`inline-block size-2 rotate-45 bg-gradient-to-br from-electric-500 to-violet-500 ${className}`}
+    />
+  );
+}
+
+export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
+  return (
+    <Link href="/" aria-label="Manifest Technology — Ana Sayfa" className={`inline-flex items-center ${className}`}>
+      <LogoWordmark tone={tone} className="h-[40px] w-auto sm:h-[46px]" />
     </Link>
   );
 }

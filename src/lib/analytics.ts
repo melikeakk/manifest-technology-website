@@ -14,7 +14,8 @@ declare global {
 export type AnalyticsEventName =
   | "quote_cta_click" // Bir "Teklif Al" butonuna tıklandı
   | "quote_form_open" // Teklif formu görüntülendi
-  | "quote_form_submit"; // Teklif formu başarıyla gönderildi
+  | "quote_form_submit" // Teklif formu başarıyla gönderildi
+  | "whatsapp_click"; // Bir WhatsApp bağlantısına tıklandı
 
 export function trackEvent(name: AnalyticsEventName, params: Record<string, string | number | undefined> = {}) {
   if (typeof window === "undefined") return;

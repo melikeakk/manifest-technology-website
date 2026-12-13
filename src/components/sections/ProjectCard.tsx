@@ -24,15 +24,15 @@ export function ProjectCard({ project, featured = false, theme = "light" }: { pr
         <div className="flex flex-wrap items-center gap-3">
           <StatusBadge label={project.status} tone={project.statusTone} theme={dark ? "light" : "dark"} />
         </div>
-        <p lang="en" className={`mt-6 font-mono text-[10.5px] tracking-[0.14em] uppercase ${dark ? "text-electric-300" : "text-electric-600"}`}>
+        <p className={`mt-6 font-mono text-[10.5px] tracking-[0.14em] uppercase ${dark ? "text-electric-300" : "text-electric-600"}`}>
           {project.categories.join(" / ")}
         </p>
-        <h3 className={`mt-3 text-[1.75rem] font-semibold ${dark ? "text-white" : "text-ink"}`}>
+        <h3 className={`mt-3 text-[1.75rem] font-bold ${dark ? "text-white" : "text-ink"}`}>
           <Link href={href}>{project.name}</Link>
         </h3>
         <p className={`mt-4 text-[15px] leading-relaxed ${dark ? "text-white/65" : "text-slate-text"}`}>{project.summary}</p>
         <div className={`mt-7 border-t pt-6 ${dark ? "border-white/10" : "border-line"}`}>
-          <p className={`eyebrow mb-3 ${dark ? "text-white/40" : "text-slate-text/70"}`}>Teknik kapsam</p>
+          <p className={`mb-3 text-[14px] font-bold ${dark ? "text-white" : "text-ink"}`}>Teknik Kapsam</p>
           <ul className="flex flex-wrap gap-2">
             {project.scope.slice(0, featured ? 6 : 4).map((s) => (
               <li

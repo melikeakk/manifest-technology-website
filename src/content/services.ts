@@ -50,7 +50,7 @@ export const services: Service[] = [
       "Prototip ile erken doğrulama",
       "Güvenlik, izlenebilirlik ve maliyet kontrolüyle üretime alma",
     ],
-    technologies: ["Python", "LLM / Generative AI", "Machine Learning", "REST APIs", "PostgreSQL"],
+    technologies: ["Python", "Üretken Yapay Zekâ (LLM)", "Makine Öğrenmesi", "REST API", "PostgreSQL"],
     relatedProjects: ["stratdef-ai", "manifest-business-os"],
     seo: {
       title: "Yapay Zekâ Çözümleri ve Danışmanlığı",
@@ -89,7 +89,7 @@ export const services: Service[] = [
       "Kısa döngülerle geliştirme ve düzenli ara teslimler",
       "Test, yayına alma ve sürdürülebilir bakım",
     ],
-    technologies: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Docker", "REST APIs"],
+    technologies: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Docker", "REST API"],
     relatedProjects: ["yakinda", "manifest-business-os"],
     seo: {
       title: "Özel Yazılım ve Kurumsal Yazılım Geliştirme",
@@ -127,7 +127,7 @@ export const services: Service[] = [
       "Kademeli devreye alma ve ölçümleme",
       "Hata yönetimi, loglama ve sürekli iyileştirme",
     ],
-    technologies: ["Workflow Automation", "Node.js", "REST APIs", "LLM / Generative AI", "PostgreSQL"],
+    technologies: ["İş Akışı Otomasyonu", "Node.js", "REST API", "Üretken Yapay Zekâ (LLM)", "PostgreSQL"],
     relatedProjects: ["manifest-business-os"],
     seo: {
       title: "İş Süreçleri Otomasyonu ve AI Otomasyon",
@@ -143,14 +143,14 @@ export const services: Service[] = [
     title: "Web ve Dijital Platformlar",
     quoteLabel: "Web Sitesi ve Dijital Platform Geliştirme",
     summary:
-      "Kurumsal web sitelerinden marketplace ve e-ticaret altyapılarına; kullanıcı odaklı dijital platformlar.",
+      "Kurumsal web sitelerinden pazar yeri ve e-ticaret altyapılarına; kullanıcı odaklı dijital platformlar.",
     intro:
       "Dijital platformlar, markanızın ve hizmetinizin müşterilerle buluştuğu ilk noktadır. Hızlı, erişilebilir, arama motorlarına uygun ve kolay yönetilebilen web deneyimleri tasarlıyor ve geliştiriyoruz.",
     capabilities: [
       { title: "Kurumsal web siteleri", text: "Marka konumlandırmasını güçlendiren, performans ve SEO odaklı kurumsal siteler." },
       { title: "Web uygulamaları", text: "Kullanıcı hesapları, iş mantığı ve veri yönetimi içeren etkileşimli uygulamalar." },
       { title: "Dijital platformlar", text: "Birden çok kullanıcı grubunu bir araya getiren platform çözümleri." },
-      { title: "Marketplace sistemleri", text: "Satıcı, hizmet sağlayıcı ve müşteriyi buluşturan pazar yeri altyapıları." },
+      { title: "Pazar yeri (marketplace) sistemleri", text: "Satıcı, hizmet sağlayıcı ve müşteriyi buluşturan pazar yeri altyapıları." },
       { title: "E-ticaret altyapıları", text: "Ürün kataloğu, sipariş ve ödeme süreçlerini kapsayan satış altyapıları." },
       { title: "UI/UX tasarımı", text: "Kullanıcı araştırmasına dayanan, sade ve işlevsel arayüz tasarımı." },
     ],
@@ -204,7 +204,7 @@ export const services: Service[] = [
       "Analiz, görselleştirme ve karar destek katmanının geliştirilmesi",
       "İzleme, doğrulama ve iyileştirme",
     ],
-    technologies: ["Python", "PostgreSQL", "PostGIS", "Machine Learning", "Docker"],
+    technologies: ["Python", "PostgreSQL", "PostGIS", "Makine Öğrenmesi", "Docker"],
     relatedProjects: ["stratdef-ai", "yakinda"],
     seo: {
       title: "Veri Analitiği ve Karar Destek Sistemleri",
@@ -242,7 +242,7 @@ export const services: Service[] = [
       "Yol haritası ve uygulama planının hazırlanması",
       "Uygulama sürecinde teknik rehberlik",
     ],
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "Docker", "LLM / Generative AI", "Workflow Automation"],
+    technologies: ["Next.js", "Node.js", "PostgreSQL", "Docker", "Üretken Yapay Zekâ (LLM)", "İş Akışı Otomasyonu"],
     relatedProjects: ["stratdef-ai", "yakinda", "manifest-business-os"],
     seo: {
       title: "Teknoloji Danışmanlığı ve Dijital Dönüşüm",

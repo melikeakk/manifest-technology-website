@@ -12,8 +12,7 @@ export function ProcessSteps() {
             </span>
             <span className="h-px flex-1 bg-gradient-to-r from-electric-500/40 to-transparent" />
           </div>
-          <p lang="en" className="mt-8 font-mono text-[10.5px] tracking-[0.14em] text-electric-600 uppercase">{s.titleEn}</p>
-          <h3 className="mt-2 text-xl font-semibold text-ink">{s.title}</h3>
+          <h3 className="mt-8 text-xl font-semibold text-ink">{s.title}</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-text">{s.text}</p>
         </Reveal>
       ))}
