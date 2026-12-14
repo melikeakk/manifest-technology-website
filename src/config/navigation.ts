@@ -10,10 +10,13 @@ export const routes = {
   cookies: "/cerez-politikasi",
   /** Müşteri uygulaması (Manifest Business OS) — ayrı sunucuda; tam sayfa geçişi için <a> ile bağlanır. */
   mbosLogin: "/mbos/login",
+  /** Ürün ve fiyat sayfası (sitenin kendi sayfası). */
+  mbos: "/manifest-business-os",
 } as const;
 
 export const mainNav = [
   { label: "Hizmetlerimiz", href: routes.services, hasMenu: true },
+  { label: "Manifest Business OS", href: routes.mbos },
   { label: "Projelerimiz", href: routes.projects },
   { label: "Teknoloji", href: routes.technology },
   { label: "Hakkımızda", href: routes.about },

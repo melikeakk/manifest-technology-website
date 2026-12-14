@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1, "weekly"),
     entry(routes.services, 0.9),
     ...services.map((s) => entry(`${routes.services}/${s.slug}`, 0.8)),
+    entry(routes.mbos, 0.9, "weekly"),
     entry(routes.projects, 0.9),
     ...projects.map((p) => entry(`${routes.projects}/${p.slug}`, 0.8)),
     entry(routes.technology, 0.7),
