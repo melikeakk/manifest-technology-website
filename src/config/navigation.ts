@@ -8,6 +8,8 @@ export const routes = {
   privacy: "/gizlilik-politikasi",
   kvkk: "/kvkk-aydinlatma-metni",
   cookies: "/cerez-politikasi",
+  /** Müşteri uygulaması (Manifest Business OS) — ayrı sunucuda; tam sayfa geçişi için <a> ile bağlanır. */
+  mbosLogin: "/mbos/login",
 } as const;
 
 export const mainNav = [

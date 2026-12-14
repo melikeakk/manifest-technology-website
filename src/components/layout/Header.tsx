@@ -84,6 +84,15 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Müşteri uygulaması ayrı bir sistem: Link değil, tam sayfa geçişi */}
+          <a
+            href={routes.mbosLogin}
+            className={`hidden items-center rounded-full border px-4 py-2.5 text-[14px] font-medium transition-colors md:inline-flex ${
+              solid ? "border-line text-ink hover:border-ink/30" : "border-white/25 text-white hover:border-white/60"
+            }`}
+          >
+            Müşteri Girişi
+          </a>
           <QuoteLink
             source="header"
             className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-medium transition-all sm:inline-flex ${
@@ -207,9 +216,15 @@ export function Header() {
                   </li>
                 ))}
               </ul>
+              <a
+                href={routes.mbosLogin}
+                className="mt-10 flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 font-medium"
+              >
+                Müşteri Girişi (Manifest Business OS)
+              </a>
               <QuoteLink
                 source="mobil-menu"
-                className="mt-10 flex items-center justify-center gap-2 rounded-full bg-electric-500 px-6 py-4 font-medium"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-electric-500 px-6 py-4 font-medium"
               >
                 Teklif Al <ArrowRight className="size-4" aria-hidden />
               </QuoteLink>

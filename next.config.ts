@@ -7,11 +7,26 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Manifest Business OS (müşteri uygulaması) Türkiye'deki sunucuda çalışır; site /mbos/* isteklerini oraya aktarır.
+// Müşteri her zaman https://www.themanifesttechnology.com/mbos adresini görür.
+const MBOS_ORIGIN = (process.env.MBOS_ORIGIN || "https://app.themanifesttechnology.com").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // /mbos kendi güvenlik başlıklarını gönderir (ör. form ve sohbet sayfaları müşteri sitelerine gömülebilmeli).
+    return [{ source: "/((?!mbos(?:/|$)).*)", headers: securityHeaders }];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/mbos", destination: `${MBOS_ORIGIN}/mbos` },
+        { source: "/mbos/:path*", destination: `${MBOS_ORIGIN}/mbos/:path*` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 
