@@ -56,6 +56,21 @@ export default function ContactPage() {
         description="Yeni bir yazılım projesi, yapay zekâ uygulaması veya dijital dönüşüm ihtiyacınız mı var? İhtiyacınızı bize anlatın, size özel teklifimizi hazırlayalım."
         crumbs={[{ label: "Teklif Al", href: routes.contact }]}
       />
+      <section className="border-b border-line bg-mist py-8">
+        <div className="container-x flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+          <div>
+            <p className="eyebrow text-electric-600">Manifest Business OS</p>
+            <h2 className="mt-2 text-xl font-semibold text-ink">Önce sistemi kendiniz deneyin.</h2>
+            <p className="mt-1 text-sm text-slate-text">Kayıt olmadan, kart bilgisi vermeden ücretsiz demoyu açabilirsiniz.</p>
+          </div>
+          <a
+            href={routes.mbosDemo}
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-electric-500 px-6 py-3 font-medium text-white transition-colors hover:bg-electric-600"
+          >
+            Ücretsiz Demo
+          </a>
+        </div>
+      </section>
       <section className="section bg-paper">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.5fr]">
           <div className="order-2 space-y-6 lg:order-1">

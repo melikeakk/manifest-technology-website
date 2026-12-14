@@ -49,6 +49,24 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projeler
         ]}
       >
         <StatusBadge label={project.status} tone={project.statusTone} theme="light" />
+
+        {project.slug === "manifest-business-os" && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={routes.mbosDemo}
+              className="inline-flex items-center gap-2 rounded-full bg-electric-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-electric-600"
+            >
+              Ücretsiz Demo Deneyin
+              <ArrowRight className="size-4" aria-hidden />
+            </a>
+            <a
+              href={routes.mbos}
+              className="inline-flex items-center rounded-full border border-white/30 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Ürün Detayları
+            </a>
+          </div>
+        )}
       </PageHero>
 
       <section className="bg-navy-950 pb-16">

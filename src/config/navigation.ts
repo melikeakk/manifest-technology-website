@@ -10,6 +10,8 @@ export const routes = {
   cookies: "/cerez-politikasi",
   /** Müşteri uygulaması (Manifest Business OS) — ayrı sunucuda; tam sayfa geçişi için <a> ile bağlanır. */
   mbosLogin: "/mbos/login",
+  /** Kayıt gerektirmeyen, örnek verili ücretsiz demo. */
+  mbosDemo: "/mbos-demo/demo",
   /** Ürün ve fiyat sayfası (sitenin kendi sayfası). */
   mbos: "/manifest-business-os",
 } as const;

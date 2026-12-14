@@ -84,6 +84,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <a
+            href={routes.mbosDemo}
+            className="hidden items-center rounded-full bg-electric-500 px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-electric-600 xl:inline-flex"
+          >
+            Ücretsiz Demo
+          </a>
           {/* Müşteri uygulaması ayrı bir sistem: Link değil, tam sayfa geçişi */}
           <a
             href={routes.mbosLogin}
@@ -217,8 +223,15 @@ export function Header() {
                 ))}
               </ul>
               <a
+                href={routes.mbosDemo}
+                className="mt-10 flex items-center justify-center gap-2 rounded-full bg-electric-500 px-6 py-4 font-semibold text-white"
+              >
+                Ücretsiz Demo
+                <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <a
                 href={routes.mbosLogin}
-                className="mt-10 flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 font-medium"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 font-medium"
               >
                 Müşteri Girişi (Manifest Business OS)
               </a>

@@ -103,7 +103,7 @@ export const projects: Project[] = [
     name: "Manifest Business OS",
     visual: "modules",
     categories: ["İşletme Yazılımı", "Yapay Zekâ", "SaaS", "Otomasyon"],
-    status: "Ürün geliştirme aşamasında",
+    status: "Ücretsiz demo yayında",
     statusTone: "development",
     summary:
       "İşletmelerin müşteri ilişkileri, satış, pazarlama ve operasyon süreçlerini bütünleşik şekilde yönetmelerini hedefleyen yapay zekâ destekli işletme yönetim sistemi.",
@@ -134,12 +134,12 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Üretken Yapay Zekâ (LLM)", "İş Akışı Otomasyonu", "REST API"],
     statusNote:
-      "Manifest Business OS bir iç ürün geliştirme çalışmasıdır. Modüller geliştirme aşamasındadır ve henüz ticari kullanıma açık değildir.",
+      "Manifest Business OS için kayıt gerektirmeyen ücretsiz demo yayındadır. Demo, örnek işletme verileriyle sistemi denemenizi sağlar. Ürün geliştirme ve yeni entegrasyon çalışmaları devam etmektedir.",
     relatedServices: ["is-surecleri-otomasyonu", "yapay-zeka-ve-makine-ogrenmesi", "ozel-yazilim-gelistirme"],
     seo: {
       title: "Manifest Business OS | AI İşletme Yönetimi",
       description:
-        "CRM, AI satış asistanı, büyüme ve operasyon modüllerini birleştiren yapay zekâ destekli işletme yönetim sistemi. Ürün geliştirme aşamasında.",
+        "CRM, AI satış asistanı, büyüme ve operasyon modüllerini birleştiren işletme yönetim sistemi. Ücretsiz demosunu hemen deneyin.",
     },
   },
 ];
