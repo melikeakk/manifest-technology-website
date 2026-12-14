@@ -5,7 +5,6 @@ import { routes } from "@/config/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { QuoteLink } from "@/components/ui/QuoteLink";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { buttonBase, buttonStyles } from "@/components/ui/ButtonLink";
 import { mbosFaq, mbosFeatures, mbosPlans, mbosUrls } from "@/content/mbos";
@@ -55,12 +54,30 @@ export default function MbosPage() {
         crumbs={[{ label: "Manifest Business OS", href: routes.mbos }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a href={mbosUrls.register} className={`${buttonBase} ${buttonStyles.primary}`}>14 gün ücretsiz deneyin</a>
-          <QuoteLink source="mbos-demo" className={`${buttonBase} ${buttonStyles["ghost-light"]}`}>Demo isteyin</QuoteLink>
+          <a href={mbosUrls.demo} className={`${buttonBase} ${buttonStyles.primary}`}>Ücretsiz Demo Deneyin</a>
+          <a href={mbosUrls.register} className={`${buttonBase} ${buttonStyles["ghost-light"]}`}>14 gün ücretsiz hesap açın</a>
           <a href={mbosUrls.login} className={`${buttonBase} text-white/70 hover:text-white`}>Giriş yap</a>
         </div>
-        <p className="mt-5 text-sm text-white/50">Kart bilgisi istenmez · Veriler Türkiye&apos;de · KDV hariç fiyatlar</p>
+        <p className="mt-5 text-sm text-white/50">Demo için kayıt gerekmez · Size özel örnek şirket · Kart bilgisi istenmez · KDV hariç fiyatlar</p>
       </PageHero>
+
+      <section className="border-b border-line bg-paper py-14 lg:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          <div>
+            <p className="eyebrow text-electric-600">Ücretsiz demo</p>
+            <h2 className="mt-3 text-2xl font-semibold text-ink sm:text-3xl">Kayıt olmadan, gerçek uygulamayı hemen kullanın</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-slate-text">Butona bastığınızda size özel, örnek verilerle dolu bir yapı malzemeleri şirketi açılır ve doğrudan giriş yaparsınız. Müşteri ekleyin, teklif hazırlayın, siparişe çevirin, AI asistana fiyat sorun.</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-mist p-6">
+            <ul className="space-y-3 text-[15px] text-ink">
+              {["Demo e-posta ve şifreniz ekranda gösterilir; başka cihazdan da girebilirsiniz", "Demonuzu yalnızca siz görürsünüz; gerçek müşteri verisiyle karışmaz", "E-posta, WhatsApp, bildirim veya ödeme gönderilmez", "24 saat sonra tüm verileriyle otomatik silinir"].map((x) => (
+                <li key={x} className="flex gap-3"><span className="mt-0.5 text-electric-600">✓</span><span>{x}</span></li>
+              ))}
+            </ul>
+            <a href={mbosUrls.demo} className={`${buttonBase} ${buttonStyles.primary} mt-6 w-full`}>Ücretsiz Demo Deneyin</a>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-paper py-20 lg:py-28">
         <div className="container-x">
@@ -154,7 +171,7 @@ export default function MbosPage() {
         </div>
       </section>
 
-      <CtaBand title="Kendi verilerinizle görmek ister misiniz?" text="30 dakikalık demoda kendi ürünlerinizle AI asistanı, teklif ve sipariş akışını birlikte deneyelim." button="Demo isteyin" source="mbos-demo" />
+      <CtaBand title="Kendi verilerinizle görmek ister misiniz?" text="30 dakikalık birebir tanıtımda kendi ürünlerinizle AI asistanı, teklif ve sipariş akışını birlikte deneyelim." button="Birebir tanıtım isteyin" source="mbos-demo" />
     </>
   );
 }

@@ -6,6 +6,8 @@
 export const mbosUrls = {
   register: "/mbos/register",
   login: "/mbos/login",
+  /** Ücretsiz demo: ziyaretçiye özel örnek şirket, kayıt gerekmez. */
+  demo: "/mbos-demo/demo",
 } as const;
 
 export type MbosPlan = {
