@@ -8,6 +8,8 @@ export const mbosUrls = {
   login: "/mbos/login",
   /** Ücretsiz demo: ziyaretçiye özel örnek şirket, kayıt gerekmez. */
   demo: "/mbos-demo/demo",
+  /** Android (APK) ve iPhone kurulum sayfası. */
+  app: "/mbos/uygulama",
 } as const;
 
 export type MbosPlan = {

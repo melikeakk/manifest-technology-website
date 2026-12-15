@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.themanifesttechnology.mbos",
+      "sha256_cert_fingerprints": ["2C:08:5D:41:9B:90:D0:59:89:AD:41:3C:F5:8D:A6:CB:84:57:34:CA:40:3C:3D:03:F5:68:CA:1C:53:62:79:A4"]
+    }
+  }
+]

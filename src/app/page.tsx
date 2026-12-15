@@ -14,6 +14,8 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { TechEcosystem } from "@/components/sections/TechEcosystem";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { mbosPlans, mbosUrls } from "@/content/mbos";
+import { buttonBase, buttonStyles } from "@/components/ui/ButtonLink";
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -33,7 +35,10 @@ const pillars = [
 ];
 
 export default function HomePage() {
-  const [first, ...rest] = projects;
+  // Ana sayfada yayındaki ürün öne çıkar; diğer projeler altında.
+  const first = projects.find((p) => p.slug === "manifest-business-os") ?? projects[0];
+  const rest = projects.filter((p) => p.slug !== first.slug);
+  const fromPrice = Math.min(...mbosPlans.map((p) => p.price)).toLocaleString("tr-TR");
   return (
     <>
       {/* HERO — slayt */}
@@ -72,6 +77,46 @@ export default function HomePage() {
             <div className="mt-10">
               <ButtonLink href={routes.about} variant="ghost-dark">Hakkımızda</ButtonLink>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ÜRÜN: MANIFEST BUSINESS OS */}
+      <section id="mbos" className="section relative overflow-hidden bg-navy-950 text-white">
+        <div className="container-x relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+          <Reveal>
+            <p lang="en" className="eyebrow mb-5 flex items-center gap-3 text-electric-300">
+              <span className="h-px w-8 bg-electric-400/60" />
+              Manifest Business OS
+            </p>
+            <h2 className="text-[2rem] leading-[1.1] font-semibold sm:text-[2.6rem]">
+              Müşterileriniz, teklifleriniz ve siparişleriniz tek panelde.
+            </h2>
+            <p className="mt-6 text-[17px] leading-relaxed text-white/75">
+              İşletmeler için CRM ve satış yönetimi: müşteri ve aday takibi, satış hunisi, teklif ve sipariş, ürün kataloğu, web sitenizde katalog bilgisiyle yanıt veren AI satış asistanı, formlar ve kampanya takibi. Muhasebe programınızı bırakmanız gerekmez.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={mbosUrls.demo} className={`${buttonBase} ${buttonStyles.primary}`}>Ücretsiz Demo Deneyin</a>
+              <ButtonLink href={routes.mbos} variant="ghost-light">Ürünü ve paketleri inceleyin</ButtonLink>
+            </div>
+            <p className="mt-5 text-sm text-white/50">Demo için kayıt gerekmez · Paketler aylık {fromPrice} TL&apos;den başlar (KDV hariç) · <a href={mbosUrls.login} className="underline underline-offset-4 hover:text-white">Müşteri girişi</a></p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+              {[
+                ["Müşteri ve aday takibi", "Kim, ne zaman, ne istedi — tüm geçmiş tek kayıtta."],
+                ["Teklif ve sipariş", "Katalogdan teklif hazırlayın, PDF gönderin, siparişe çevirin."],
+                ["AI satış asistanı", "Sitenizdeki sohbette fiyat ve stok sorularını katalogla yanıtlar."],
+                ["Form ve kampanya takibi", "Hangi kampanyadan kaç müşteri geldiğini görün."],
+                ["Otomasyon ve görevler", "Takip hatırlatmaları ve tekrarlayan işler kendiliğinden."],
+                ["Yönetici paneli", "Satış, dönüşüm ve geciken işler tek ekranda; telefondan da."],
+              ].map(([k, v]) => (
+                <li key={k} className="bg-navy-950 p-6">
+                  <p className="font-semibold">{k}</p>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-white/65">{v}</p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

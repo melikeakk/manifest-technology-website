@@ -103,13 +103,14 @@ export const projects: Project[] = [
     name: "Manifest Business OS",
     visual: "modules",
     categories: ["İşletme Yazılımı", "Yapay Zekâ", "SaaS", "Otomasyon"],
-    status: "Ücretsiz demo yayında",
-    statusTone: "development",
+    status: "Yayında · Ücretsiz demo açık",
+    statusTone: "mvp",
     summary:
       "İşletmelerin müşteri ilişkileri, satış, pazarlama ve operasyon süreçlerini bütünleşik şekilde yönetmelerini hedefleyen yapay zekâ destekli işletme yönetim sistemi.",
     description: [
       "Manifest Business OS, işletmelerin müşteri ilişkileri, satış, pazarlama ve operasyon süreçlerini bütünleşik şekilde yönetmelerini hedefleyen yapay zekâ destekli bir işletme yönetim sistemidir.",
-      "Manifest Technology'nin kendi ürün geliştirme çalışmasıdır. Müşteri projelerinde edindiğimiz deneyimi tekrar kullanılabilir bir ürün yapısına dönüştürmeyi amaçlar.",
+      "Manifest Technology'nin kendi ürünüdür ve canlı olarak çalışmaktadır: müşteri ve aday yönetimi, satış hunisi, teklif ve sipariş, ürün kataloğu, görevler, form ve kampanya takibi, otomasyonlar ve yönetici paneli kullanıma açıktır.",
+      "İşletmeler mevcut muhasebe programlarını kullanmaya devam eder; MBOS müşteri ve satış tarafını tek panelde toplar.",
     ],
     problem:
       "Küçük ve orta ölçekli işletmeler müşteri, satış ve operasyon verilerini çoğu zaman birbirinden kopuk araçlarda tutar. Bu durum takip kayıplarına ve görünürlük eksikliğine yol açar.",
@@ -127,14 +128,16 @@ export const projects: Project[] = [
       "Tek veri modeli üzerinde bütünleşik raporlama",
     ],
     modules: [
-      { name: "Customer & CRM", text: "Müşteri kayıtları, etkileşim geçmişi ve takip süreçleri.", status: "Geliştirme aşamasında" },
-      { name: "AI Sales Assistant", text: "Satış görüşmelerine ve takiplere destek olan yapay zekâ asistanı.", status: "Geliştirme aşamasında" },
-      { name: "Growth Engine", text: "Pazarlama ve büyüme aktivitelerinin planlanması ve izlenmesi.", status: "Geliştirme aşamasında" },
-      { name: "Operations Dashboard", text: "Operasyonel göstergelerin tek ekranda izlenmesi.", status: "Geliştirme aşamasında" },
+      { name: "Müşteri & CRM", text: "Müşteri ve aday kayıtları, etkileşim geçmişi, satış hunisi, teklif ve sipariş.", status: "Yayında" },
+      { name: "AI Satış Asistanı", text: "Web sitenizdeki sohbet penceresinde katalogdaki fiyat ve stok bilgisiyle yanıt verir, talebi kayda bağlar.", status: "Yayında" },
+      { name: "Büyüme", text: "Form, açılış sayfası, kampanya/UTM takibi ve otomasyonlar.", status: "Yayında" },
+      { name: "Yönetici Paneli ve Raporlar", text: "Satış, müşteri ve kampanya göstergeleri; PDF rapor.", status: "Yayında" },
+      { name: "WhatsApp / Instagram mesajları", text: "Meta onayı ve işletme hesabı bağlantısı gerekir.", status: "Hazırlanıyor" },
+      { name: "Muhasebe entegrasyonu (Paraşüt, Logo İşbaşı, Mikro)", text: "Mevcut muhasebe programıyla veri alışverişi.", status: "Planlanıyor" },
     ],
-    stack: ["TypeScript", "Üretken Yapay Zekâ (LLM)", "İş Akışı Otomasyonu", "REST API"],
+    stack: ["TypeScript", "Next.js", "PostgreSQL (satır düzeyinde güvenlik)", "Üretken Yapay Zekâ (LLM)", "İş Akışı Otomasyonu"],
     statusNote:
-      "Manifest Business OS için kayıt gerektirmeyen ücretsiz demo yayındadır. Demo, örnek işletme verileriyle sistemi denemenizi sağlar. Ürün geliştirme ve yeni entegrasyon çalışmaları devam etmektedir.",
+      "Manifest Business OS canlıdır ve kayıt gerektirmeyen ücretsiz demosu açıktır. WhatsApp/Instagram mesajlaşması ve muhasebe programı entegrasyonları henüz hazır değildir; hazır olduklarında bu sayfada duyurulacaktır.",
     relatedServices: ["is-surecleri-otomasyonu", "yapay-zeka-ve-makine-ogrenmesi", "ozel-yazilim-gelistirme"],
     seo: {
       title: "Manifest Business OS | AI İşletme Yönetimi",

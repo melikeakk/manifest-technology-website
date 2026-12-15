@@ -59,6 +59,7 @@ export default function MbosPage() {
           <a href={mbosUrls.login} className={`${buttonBase} text-white/70 hover:text-white`}>Giriş yap</a>
         </div>
         <p className="mt-5 text-sm text-white/50">Demo için kayıt gerekmez · Size özel örnek şirket · Kart bilgisi istenmez · KDV hariç fiyatlar</p>
+        <p className="mt-2 text-sm"><a href={mbosUrls.app} className="text-white/70 underline underline-offset-4 hover:text-white">📱 Android ve iPhone uygulamasını indirin</a></p>
       </PageHero>
 
       <section className="border-b border-line bg-paper py-14 lg:py-16">
