@@ -55,7 +55,7 @@ export function Header() {
         <nav aria-label="Ana menü" className="hidden items-center gap-1 lg:flex">
           {mainNav.map((item) => {
             const active = isActive(item.href);
-            const base = `relative flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium transition-colors ${
+            const base = `relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-medium transition-colors 2xl:px-4 2xl:text-[14.5px] ${
               solid ? (active ? "text-ink" : "text-slate-text hover:text-ink") : active ? "text-white" : "text-white/70 hover:text-white"
             }`;
             if ("hasMenu" in item && item.hasMenu) {
@@ -86,14 +86,14 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href={routes.mbosDemo}
-            className="hidden items-center rounded-full bg-electric-500 px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-electric-600 xl:inline-flex"
+            className="hidden items-center whitespace-nowrap rounded-full bg-electric-500 px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-electric-600 xl:inline-flex"
           >
             Ücretsiz Demo
           </a>
           {/* Müşteri uygulaması ayrı bir sistem: Link değil, tam sayfa geçişi */}
           <a
             href={routes.mbosLogin}
-            className={`hidden items-center rounded-full border px-4 py-2.5 text-[14px] font-medium transition-colors md:inline-flex ${
+            className={`hidden items-center whitespace-nowrap rounded-full border px-4 py-2.5 text-[14px] font-medium transition-colors md:inline-flex lg:hidden xl:inline-flex ${
               solid ? "border-line text-ink hover:border-ink/30" : "border-white/25 text-white hover:border-white/60"
             }`}
           >
@@ -101,7 +101,7 @@ export function Header() {
           </a>
           <QuoteLink
             source="header"
-            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-medium transition-all sm:inline-flex ${
+            className={`hidden items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[14px] font-medium transition-all sm:inline-flex ${
               solid ? "bg-electric-500 text-white hover:bg-electric-600" : "bg-white text-ink hover:bg-white/90"
             }`}
           >
@@ -111,7 +111,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`inline-flex size-11 items-center justify-center rounded-full border lg:hidden ${
+            className={`inline-flex size-11 items-center justify-center rounded-full border xl:hidden ${
               solid ? "border-line text-ink" : "border-white/20 text-white"
             }`}
             aria-label="Menüyü aç"
@@ -178,7 +178,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[60] flex flex-col bg-navy-950 text-white lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-navy-950 text-white xl:hidden"
           >
             <div className="container-x flex h-[76px] items-center justify-between">
               <Logo tone="light" />

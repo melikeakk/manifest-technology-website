@@ -14,7 +14,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { TechEcosystem } from "@/components/sections/TechEcosystem";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { mbosPlans, mbosUrls } from "@/content/mbos";
+import { mbosUrls } from "@/content/mbos";
 import { buttonBase, buttonStyles } from "@/components/ui/ButtonLink";
 
 export const metadata: Metadata = {
@@ -38,7 +38,6 @@ export default function HomePage() {
   // Ana sayfada yayındaki ürün öne çıkar; diğer projeler altında.
   const first = projects.find((p) => p.slug === "manifest-business-os") ?? projects[0];
   const rest = projects.filter((p) => p.slug !== first.slug);
-  const fromPrice = Math.min(...mbosPlans.map((p) => p.price)).toLocaleString("tr-TR");
   return (
     <>
       {/* HERO — slayt */}
@@ -99,7 +98,7 @@ export default function HomePage() {
               <a href={mbosUrls.demo} className={`${buttonBase} ${buttonStyles.primary}`}>Ücretsiz Demo Deneyin</a>
               <ButtonLink href={routes.mbos} variant="ghost-light">Ürünü ve paketleri inceleyin</ButtonLink>
             </div>
-            <p className="mt-5 text-sm text-white/50">Demo için kayıt gerekmez · Paketler aylık {fromPrice} TL&apos;den başlar (KDV hariç) · <a href={mbosUrls.login} className="underline underline-offset-4 hover:text-white">Müşteri girişi</a></p>
+            <p className="mt-5 text-sm text-white/50">Demo için kayıt gerekmez · Basic, Standart ve Premium paketler; fiyat için bizimle iletişime geçin · <a href={mbosUrls.login} className="underline underline-offset-4 hover:text-white">Müşteri girişi</a></p>
           </Reveal>
           <Reveal delay={0.1}>
             <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
